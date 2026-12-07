@@ -135,11 +135,13 @@ def _tablones_rows(s, uid, is_admin):
         f"""SELECT t.id_tablon, t.nombre, t.autor_id, t.orden,
                    {au_name},
                    (SELECT COUNT(*) FROM home_nota n
-                      WHERE n.id_tablon = t.id_tablon AND {where}) AS n,
+                      WHERE n.id_tablon = t.id_tablon AND n.archivada_en IS NULL AND {where}) AS n,
+                   (SELECT COUNT(*) FROM home_nota n
+                      WHERE n.id_tablon = t.id_tablon AND n.archivada_en IS NOT NULL AND {where}) AS archivadas,
                    (SELECT COUNT(*) FROM home_nota n
                       LEFT JOIN home_nota_visto v
                         ON v.id_nota = n.id_nota AND v.id_usuario = CAST(:uid AS uuid)
-                     WHERE n.id_tablon = t.id_tablon AND {where}
+                     WHERE n.id_tablon = t.id_tablon AND n.archivada_en IS NULL AND {where}
                        AND (v.fecha_visto IS NULL OR v.fecha_visto < n.fecha_modif)) AS nuevas
               FROM home_tablon t
               LEFT JOIN users au ON au.id = t.autor_id
@@ -152,27 +154,36 @@ def _tablones_rows(s, uid, is_admin):
             "autor_nombre": _fmt_nombre(r["au_c1"], r["au_c2"]) if r["autor_id"] else None,
             "es_mio": str(r["autor_id"]) == str(uid) if r["autor_id"] else False,
             "puede_gestionar": (str(r["autor_id"]) == str(uid) if r["autor_id"] else False) or is_admin,
-            "n": r["n"], "nuevas": r["nuevas"],
+            "n": r["n"], "nuevas": r["nuevas"], "archivadas": r["archivadas"],
         })
     return out
 
 
-def _notas_rows(s, uid, is_admin, id_tablon=None):
+def _notas_rows(s, uid, is_admin, id_tablon=None, archivadas=False, id_nota=None):
+    """Notes the user may see. `archivadas=False` → the ones on the board;
+    True → the archived ones; None → both (used to return one note by id)."""
     where = _visible_where()
     params = {"uid": uid}
     extra = ""
+    if archivadas is not None:
+        extra += " AND n.archivada_en IS " + ("NOT NULL" if archivadas else "NULL")
+    if id_nota is not None:
+        extra += " AND n.id_nota = :solo_id"
+        params["solo_id"] = id_nota
     if id_tablon is not None:
-        extra = " AND n.id_tablon = :id_tablon"
+        extra += " AND n.id_tablon = :id_tablon"
         params["id_tablon"] = id_tablon
     au_name = _name_select(s, "au")
     ed_name = _name_select(s, "ed")
+    ar_name = _name_select(s, "ar")
     rows = s.execute(sql_text(
         f"""SELECT n.*,
-                   {au_name}, {ed_name},
+                   {au_name}, {ed_name}, {ar_name},
                    v.fecha_visto AS mi_visto
               FROM home_nota n
               JOIN users au ON au.id = n.autor_id
               LEFT JOIN users ed ON ed.id = n.editado_por
+              LEFT JOIN users ar ON ar.id = n.archivada_por
               LEFT JOIN home_nota_visto v
                 ON v.id_nota = n.id_nota AND v.id_usuario = CAST(:uid AS uuid)
              WHERE {where}{extra}
@@ -209,6 +220,10 @@ def _notas_rows(s, uid, is_admin, id_tablon=None):
             "es_mia": es_mia, "puede_gestionar": es_mia or is_admin,
             "nuevo": (r["mi_visto"] is None) or (r["mi_visto"] < r["fecha_modif"]),
             "destinatarios": viewers_by_note.get(r["id_nota"], []),
+            "archivada_en": r["archivada_en"].isoformat() if r["archivada_en"] else None,
+            "archivada_por_nombre": _fmt_nombre(r["ar_c1"], r["ar_c2"]) if r["archivada_por"] else None,
+            "enviada_en": r["enviada_en"].isoformat() if r["enviada_en"] else None,
+            "enviada_n": r["enviada_n"] or 0,
         })
     return out
 
@@ -337,7 +352,8 @@ def home_notas_get():
     s = db.Session()
     try:
         _ensure_default_tablon(s)
-        notas = _notas_rows(s, uid, _is_admin(), id_tablon)
+        notas = _notas_rows(s, uid, _is_admin(), id_tablon,
+                            archivadas=request.args.get("archivadas") in ("1", "true"))
         return jsonify({"notas": notas, "n": len(notas), "nuevas": sum(1 for n in notas if n["nuevo"])})
     except Exception:
         s.rollback()
@@ -470,10 +486,22 @@ def home_notas_update(id_nota):
                             "VALUES (:id_nota, CAST(:vid AS uuid)) ON CONFLICT DO NOTHING"
                         ), {"id_nota": id_nota, "vid": vid})
 
+        solo_archivo = False
+        if es_gestor and "archivada" in data:
+            # Archiving is not an edit: it must not flag the note as "changed"
+            # for the people who can see it.
+            solo_archivo = not fields
+            if data.get("archivada"):
+                fields += ["archivada_en = COALESCE(archivada_en, NOW())",
+                           "archivada_por = COALESCE(archivada_por, CAST(:uid AS uuid))"]
+            else:
+                fields += ["archivada_en = NULL", "archivada_por = NULL"]
+
         if not fields:
             return jsonify({"error": "Sin cambios"}), 400
 
-        fields += ["editado_por = CAST(:uid AS uuid)", "fecha_modif = NOW()"]
+        if not solo_archivo:
+            fields += ["editado_por = CAST(:uid AS uuid)", "fecha_modif = NOW()"]
         s.execute(sql_text(
             f"UPDATE home_nota SET {', '.join(fields)} WHERE id_nota = :id"
         ), params)
@@ -483,7 +511,7 @@ def home_notas_update(id_nota):
             "ON CONFLICT (id_nota, id_usuario) DO UPDATE SET fecha_visto = NOW()"
         ), {"id": id_nota, "uid": uid})
         s.commit()
-        out = next((n for n in _notas_rows(s, uid, is_admin) if n["id_nota"] == id_nota), None)
+        out = next(iter(_notas_rows(s, uid, is_admin, archivadas=None, id_nota=id_nota)), None)
         return jsonify({"nota": out})
     except Exception:
         s.rollback()
@@ -539,7 +567,7 @@ def home_notas_marcar_vistas():
     s = db.Session()
     try:
         ids = [r[0] for r in s.execute(sql_text(
-            f"SELECT n.id_nota FROM home_nota n WHERE {where}{extra}"), params).all()]
+            f"SELECT n.id_nota FROM home_nota n WHERE n.archivada_en IS NULL AND {where}{extra}"), params).all()]
         for id_nota in ids:
             s.execute(sql_text(
                 "INSERT INTO home_nota_visto (id_nota, id_usuario, fecha_visto) "
@@ -577,6 +605,125 @@ def home_notas_usuarios():
     except Exception:
         s.rollback()
         logger.exception("home_notas_usuarios failed")
+        return jsonify({"error": "internal"}), 500
+    finally:
+        s.close()
+
+
+# ── Enviar una nota por correo a quienes pueden verla ───────────────────────
+
+def _nota_destinatarios(s, nota, uid):
+    """People who can see the note (per its sharing), minus the sender,
+    with an email. `todos` = every active PrionLab account."""
+    if nota["visibilidad"] == "todos":
+        from core.users import load_users
+        people = [{"nombre": (u.get("full_name") or u.get("username") or "").strip(),
+                   "email": (u.get("email") or "").strip()}
+                  for u in load_users() if (u.get("active") or "true").lower() == "true"]
+    elif nota["visibilidad"] == "personalizada":
+        u_name = _name_select(s, "u")
+        rows = s.execute(sql_text(
+            f"""SELECT u.id, u.email, {u_name} FROM users u
+                 WHERE u.id IN (SELECT id_usuario FROM home_nota_usuario WHERE id_nota = :id)
+                    OR u.id = CAST(:autor AS uuid)"""),
+            {"id": nota["id_nota"], "autor": nota["autor_id"]}).mappings().all()
+        people = [{"id": str(r["id"]), "nombre": _fmt_nombre(r["u_c1"], r["u_c2"]), "email": (r["email"] or "").strip()}
+                  for r in rows]
+    else:
+        people = []
+    me = s.execute(sql_text("SELECT email FROM users WHERE id = CAST(:u AS uuid)"), {"u": uid}).scalar() or ""
+    out, seen = [], {me.strip().lower()}
+    for p in sorted(people, key=lambda x: (x["nombre"] or x["email"]).lower()):
+        e = p["email"].lower()
+        if not e or e in seen or e.endswith("@local.invalid") or str(p.get("id")) == str(uid):
+            continue
+        seen.add(e)
+        out.append({"nombre": p["nombre"] or p["email"], "email": p["email"]})
+    return out
+
+
+def _nota_correo(nota, remitente, destinatario, n_dest):
+    """(subject, html, text) of the email for one recipient."""
+    import html as _h
+    try:
+        from config import APP_URL
+        base = (APP_URL or "").rstrip("/")
+    except Exception:
+        base = ""
+    link = f"{base}/prionvault/?nota={nota['id_tablon']}-{nota['id_nota']}"
+    contenido = (nota["contenido"] or "").strip() or "(nota vacía)"
+    primera = contenido.splitlines()[0][:70]
+    subject = f"Nota de {remitente} en PrionVault: {primera}" + ("…" if len(contenido) > len(primera) else "")
+    audiencia = ("Para todos" if nota["visibilidad"] == "todos"
+                 else "Para ti" if n_dest <= 1 else f"Para ti y {n_dest - 1} más")
+    hola = f"Hola{', ' + destinatario if destinatario else ''}:"
+    intro = (f"{remitente} te ha enviado una nota desde el tablón de notas de PrionVault. "
+             "Puedes contestar editándola en el tablón, o respondiendo a este correo.")
+    color = nota["color"] or "#FEF08A"
+    html = f"""<!DOCTYPE html><html lang="es"><body style="margin:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<div style="max-width:560px;margin:32px auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);">
+  <div style="background:#0F3460;padding:16px 22px;color:#fff;font-weight:800;font-size:17px;">📝 PrionVault · Una nota de {_h.escape(remitente)}</div>
+  <div style="padding:20px 22px;">
+    <p style="margin:0 0 10px;font-size:14px;color:#111827;">{_h.escape(hola)}</p>
+    <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#374151;">{_h.escape(intro)}</p>
+    <div style="background:{_h.escape(color)};border-radius:4px 4px 10px 10px;padding:14px 16px;box-shadow:0 4px 10px rgba(0,0,0,.14);">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:rgba(0,0,0,.55);margin-bottom:8px;">{_h.escape(nota['autor_nombre'] or '')} · {_h.escape(audiencia)}</div>
+      <div style="font-size:14.5px;line-height:1.5;color:rgba(0,0,0,.85);white-space:pre-wrap;">{_h.escape(contenido)}</div>
+    </div>
+    <p style="margin:18px 0 0;"><a href="{_h.escape(link)}" style="display:inline-block;background:#0F3460;color:#fff;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:13.5px;">Abrir la nota en el tablón →</a></p>
+  </div>
+</div></body></html>"""
+    text = f"{hola}\n\n{intro}\n\n--- {nota['autor_nombre'] or ''} · {audiencia} ---\n{contenido}\n\n{link}\n"
+    return subject, html, text
+
+
+@home_notes_bp.route("/home-notas/<int:id_nota>/email", methods=["GET", "POST"])
+@login_required
+def home_notas_email(id_nota):
+    """GET: who would get it and how it would look. POST: sends it to each
+    recipient separately; replies go to the sender."""
+    uid, err = _require_user()
+    if err:
+        return err
+    is_admin = _is_admin()
+    s = db.Session()
+    try:
+        nota = next(iter(_notas_rows(s, uid, is_admin, archivadas=None, id_nota=id_nota)), None)
+        if not nota:
+            return jsonify({"error": "No encontrada"}), 404
+        if not nota["puede_gestionar"]:
+            return jsonify({"error": "Solo quien creó la nota puede enviarla"}), 403
+        yo = s.execute(sql_text(
+            f"SELECT u.email, {_name_select(s, 'u')} FROM users u WHERE u.id = CAST(:u AS uuid)"),
+            {"u": uid}).mappings().first()
+        remitente = _fmt_nombre(yo["u_c1"], yo["u_c2"]) if yo else "PrionVault"
+        dest = _nota_destinatarios(s, nota, uid)
+        import config
+        smtp_ok = bool(config.smtp_configured())
+        if request.method == "GET":
+            subject, html, _t = _nota_correo(nota, remitente, dest[0]["nombre"] if dest else "", len(dest))
+            return jsonify({"smtp": smtp_ok, "subject": subject, "html": html, "destinatarios": dest})
+        if not smtp_ok:
+            return jsonify({"error": "El envío de correo no está configurado en el servidor."}), 503
+        if not dest:
+            return jsonify({"error": "La nota no tiene destinatarios con correo."}), 400
+        from core.smtp_client import send_email
+        enviados, fallidos = 0, []
+        for p in dest:
+            subject, html, text = _nota_correo(nota, remitente, p["nombre"], len(dest))
+            if send_email(p["email"], subject, text, html=html, reply_to=(yo["email"] if yo else None)):
+                enviados += 1
+            else:
+                fallidos.append({"nombre": p["nombre"], "email": p["email"]})
+        if enviados:
+            s.execute(sql_text("UPDATE home_nota SET enviada_en = NOW(), enviada_n = :n WHERE id_nota = :id"),
+                      {"n": enviados, "id": id_nota})
+            s.commit()
+        nota = next(iter(_notas_rows(s, uid, is_admin, archivadas=None, id_nota=id_nota)), None)
+        return jsonify({"enviados": enviados, "fallidos": fallidos, "nota": nota})
+    except Exception:
+        s.rollback()
+        logger.exception("home_notas_email failed")
         return jsonify({"error": "internal"}), 500
     finally:
         s.close()

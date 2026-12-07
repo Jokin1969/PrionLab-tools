@@ -25080,6 +25080,15 @@
             <li><strong>🔗 Cribar lista de referencias:</strong> además de bibliografías clásicas ("1. Autor..."), reconoce listados exportados de un chatbot o de un panel de "Fuentes", con marcadores <code>[1] [3] [8] ...</code> al principio de línea seguidos del enlace, extrae el PMID directamente de un enlace <code>pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/</code>, y corta correctamente el DOI cuando viene incrustado en la URL de una revista. Además del botón "Importar todos los que faltan", puedes marcar con casilla los artículos concretos que no están en PrionVault y pulsar <strong>"📋 Copiar DOIs seleccionados"</strong> para copiarlos uno por línea sin importarlos de golpe (los artículos sin DOI se omiten de la copia).</li>
           </ul>
 
+          <h4>🗒 Notas de Inicio (el tablón de Post-it)</h4>
+          <p>El icono de nota de la barra superior abre los tablones de notas. Cada nota indica junto al autor quién la ve (<em>Solo yo</em>, <em>Todos</em> o las personas elegidas).</p>
+          <ul>
+            <li><strong>Nota para…:</strong> escribe una nota dirigida a personas concretas (o a todos) en un solo paso: mensaje, color y destinatarios. Opcionalmente les avisa por correo.</li>
+            <li><strong>✉ Enviar por correo:</strong> el sobre de cada nota muestra a quién llegará y cómo quedará el mensaje antes de enviarlo. El correo lleva un enlace que abre el tablón directamente en esa nota (queda resaltada unos segundos) y las respuestas van a quien la envió. La nota recuerda cuándo se envió por última vez.</li>
+            <li><strong>📦 Archivar:</strong> quita la nota del tablón sin borrarla. El botón <em>Archivadas (n)</em> de la cabecera las muestra y permite <em>Recuperar</em> (vuelve a su sitio) o borrarlas definitivamente.</li>
+            <li><strong>Colocación:</strong> una nota nueva se coloca en el primer hueco libre, sin tapar a las demás; al abrir, se muestra primero el tablón que tenga notas nuevas para ti.</li>
+          </ul>
+
           <h4>Avisos y confirmaciones</h4>
           <p>Las preguntas de confirmación y los avisos (en PrionVault, PrionPacks y las notas de inicio) aparecen ahora como ventanas de la propia aplicación en lugar de las del navegador: <kbd>Esc</kbd> cancela y <kbd>Intro</kbd> acepta. Si la sesión ha caducado, la aplicación lo dice claramente y lleva al inicio de sesión en vez de mostrar un error.</p>
 

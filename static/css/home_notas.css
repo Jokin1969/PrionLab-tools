@@ -247,3 +247,32 @@
   .hn-phone .me-1, .hn-phone .me-2, .hn-modal .me-1, .hn-modal .me-2 { margin-right: 7px; }
   .hn-toast { left: 12px; right: 12px; bottom: calc(16px + env(safe-area-inset-bottom)); text-align: center; }
 }
+
+/* ══ Archivar, enviar por correo, nota dirigida ════════════════════════════ */
+.hn-hdr-btn { white-space: nowrap; }
+.hn-card-vis { font-size: .64rem; color: rgba(0,0,0,.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+.hn-card-autor { margin-right: 6px; }
+.hn-card-vis { margin-right: auto; }
+.hn-card.hn-flash { animation: hnFlash 2.6s ease-out; }
+@keyframes hnFlash { 0%, 60% { outline: 4px solid #2563eb; outline-offset: 3px; } 100% { outline: 4px solid rgba(37,99,235,0); outline-offset: 3px; } }
+.hn-canvas.hn-archived { background: var(--hn-bg-2); }
+.hn-arch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; padding: 0 6px 12px; }
+.hn-arch-note { border-radius: 3px 3px 8px 8px; padding: 10px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.14); display: flex; flex-direction: column; gap: 6px; opacity: .92; }
+.hn-arch-text { font-size: .87rem; color: rgba(0,0,0,.8); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow: auto; }
+.hn-modal.hn-modal-lg { max-width: 640px; }
+.hn-chips { display: flex; flex-wrap: wrap; gap: 4px; max-height: 110px; overflow: auto; }
+.hn-chip { background: var(--hn-line-2); border: 1px solid var(--hn-line); border-radius: 999px; padding: 2px 9px; font-size: .78rem; color: var(--hn-ink); }
+.hn-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 10px; padding: 8px 12px; font-size: .84rem; }
+.hn-mail-prev { width: 100%; height: 320px; border: 1px solid var(--hn-line); border-radius: 8px; background: #fff; }
+.hn-lbl { display: block; font-size: .78rem; font-weight: 700; color: var(--hn-mute); margin: 10px 0 4px; }
+.hn-colors-lg .hn-color-sw { width: 22px; height: 22px; }
+.hn-compose-ta { color: rgba(0,0,0,.85); resize: vertical; }
+@media (max-width: 800px) {
+  .hn-phone .hn-hdr-btn span { display: none; }           /* icon-only on phones */
+  .hn-phone .hn-hdr-btn { min-width: 42px; min-height: 42px; padding: 8px 10px; }
+  .hn-phone .hn-card-vis { font-size: .74rem; max-width: 40vw; }
+  .hn-modal.hn-modal-lg { max-width: none; }
+  .hn-mail-prev { height: 46vh; }
+  .hn-colors-lg .hn-color-sw { width: 30px; height: 30px; }
+}
+.hn-hdr-btn i.me-1, .hn-arch-note button i.me-1 { margin-right: 5px; }

@@ -14,6 +14,7 @@ def send_email(
     html: str | None = None,
     bcc: str | list[str] | None = None,
     cc: str | list[str] | None = None,
+    reply_to: str | None = None,
 ) -> bool:
     if isinstance(to, str):
         to = [to]
@@ -30,6 +31,8 @@ def send_email(
     if cc:
         msg["Cc"] = ", ".join(cc)
     msg["Subject"] = subject
+    if reply_to and "\n" not in reply_to and "\r" not in reply_to:
+        msg["Reply-To"] = reply_to
     msg.attach(MIMEText(body, "plain"))
     if html:
         msg.attach(MIMEText(html, "html"))
