@@ -6,6 +6,7 @@ from flask import Response, redirect, send_from_directory, request
 
 from core.decorators import login_required
 from . import prionread_bp
+from .native import NATIVE
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +27,10 @@ _STRIP_HEADERS = {"content-encoding", "transfer-encoding", "connection", "keep-a
 
 @prionread_bp.route("/api/<path:path>", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
 def proxy_api(path):
+    if NATIVE:
+        # Every endpoint is served by tools/prionread/native; anything that
+        # falls through to this catch-all does not exist.
+        return Response('{"error":"Route not found"}', status=404, mimetype="application/json")
     url = f"{BACKEND_URL}/api/{path}"
     # Never forward PrionLab's own credentials to the Node backend: the
     # Flask session cookie and the extension key (PrionRead uses its own JWT).
@@ -75,6 +80,11 @@ def root():
 @prionread_bp.route("/")
 @prionread_bp.route("/<path:path>")
 def index(path=""):
+    if NATIVE:
+        # No separate PrionRead login: it is the PrionLab session.
+        from flask import session, url_for
+        if not session.get("logged_in"):
+            return redirect(url_for("auth.login", next="/prionread/"))
     if not os.path.isdir(DIST_DIR):
         return (
             "<h2>PrionRead frontend not built.</h2>"
@@ -82,3 +92,8 @@ def index(path=""):
             503,
         )
     return send_from_directory(DIST_DIR, "index.html")
+
+
+if NATIVE:
+    from .native import register as _register_native
+    _register_native()
