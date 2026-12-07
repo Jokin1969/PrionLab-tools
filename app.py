@@ -774,6 +774,13 @@ def create_app() -> Flask:
         import os as _os
         if not app.debug or _os.environ.get("WERKZEUG_RUN_MAIN") == "true":
             _start_smart_tags_scheduler(app)
+            try:      # PrionRead reminders/reports — a no-op unless PRIONREAD_NATIVE
+                from tools.prionread.native import NATIVE as _pr_native
+                if _pr_native:
+                    from tools.prionread.native import notifications_api as _pr_notif
+                    _pr_notif.start_scheduler(app)
+            except Exception as e:
+                app.logger.warning("PrionRead scheduler not started: %s", e)
     except Exception as e:
         app.logger.warning("Smart tags scheduler init failed: %s", e)
 
