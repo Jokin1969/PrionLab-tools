@@ -119,7 +119,8 @@ msgstr "Rol"
 msgid "Language"
 msgstr "Idioma"
 
-#: templates/admin/index.html:37 templates/admin/user_form.html:61
+#: (prompt-12) templates/admin/index.html:37 templates/admin/user_form.html:61
+#: tools/export/templates/export/download.html
 #: tools/manuscriptforge/templates/manuscriptforge/ack_detail.html:10
 #: tools/manuscriptforge/templates/manuscriptforge/ack_form.html:31
 #: tools/manuscriptforge/templates/manuscriptforge/acks_list.html:48
@@ -343,12 +344,8 @@ msgid "User deactivated."
 msgstr "Usuario desactivado."
 
 #: tools/admin/__init__.py:202
-msgid ""
-"Password reset. Copy the password shown above — it will not be displayed "
-"again."
-msgstr ""
-"Contraseña restablecida. Copia la contraseña mostrada arriba; no se "
-"volverá a mostrar."
+msgid "Password reset. Copy the password shown above — it will not be displayed again."
+msgstr "Contraseña restablecida. Copia la contraseña mostrada arriba; no se volverá a mostrar."
 
 #: tools/admin/__init__.py:216
 #, python-format
@@ -506,9 +503,7 @@ msgid "One or more selected members were not found."
 msgstr "Uno o más miembros seleccionados no se han encontrado."
 
 #: tools/manuscriptforge/routes.py:1001
-msgid ""
-"None of the selected authors have affiliations. Assign affiliations "
-"before generating."
+msgid "None of the selected authors have affiliations. Assign affiliations before generating."
 msgstr ""
 
 #: tools/manuscriptforge/routes.py:1016
@@ -607,6 +602,7 @@ msgstr "Notas internas"
 msgid "Acknowledgment text"
 msgstr "Texto de agradecimiento"
 
+#: tools/export/templates/export/download.html
 #: tools/manuscriptforge/templates/manuscriptforge/ack_detail.html:60
 #: tools/manuscriptforge/templates/manuscriptforge/affiliation_detail.html:53
 #: tools/manuscriptforge/templates/manuscriptforge/grant_detail.html:59
@@ -872,9 +868,7 @@ msgid "Build standard manuscript sections from your directory."
 msgstr "Construye secciones estándar de manuscritos a partir de tu directorio."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:15
-msgid ""
-"Only admins and editors can generate sections. You can preview the "
-"selector below."
+msgid "Only admins and editors can generate sections. You can preview the selector below."
 msgstr ""
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:20
@@ -896,15 +890,14 @@ msgstr "Agradecimientos"
 msgid "Competing Interests"
 msgstr "Conflictos de interés"
 
+#: tools/export/templates/export/composer.html
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:26
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:333
 msgid "Author Contributions (CRediT)"
 msgstr "Contribuciones de Autoría (CRediT)"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:33
-msgid ""
-"Select authors in the order they will appear in the manuscript. "
-"Affiliations are numbered automatically by first appearance."
+msgid "Select authors in the order they will appear in the manuscript. Affiliations are numbered automatically by first appearance."
 msgstr ""
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:38
@@ -934,9 +927,7 @@ msgstr "Autores seleccionados (en orden)"
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:85
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:477
 msgid "No authors selected yet. Check members on the left to add them."
-msgstr ""
-"Aún no hay autores seleccionados. Marca miembros en la columna izquierda "
-"para añadirlos."
+msgstr "Aún no hay autores seleccionados. Marca miembros en la columna izquierda para añadirlos."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:94
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:140
@@ -968,33 +959,23 @@ msgid "Copy to clipboard"
 msgstr "Copiar al portapapeles"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:121
-msgid ""
-"Select grants to include in the Funding section. Texts are concatenated "
-"automatically."
-msgstr ""
-"Selecciona los proyectos para incluir en la sección de Financiación. Los "
-"textos se concatenan automáticamente."
+msgid "Select grants to include in the Funding section. Texts are concatenated automatically."
+msgstr "Selecciona los proyectos para incluir en la sección de Financiación. Los textos se concatenan automáticamente."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:128
 msgid "Include closed grants"
 msgstr "Incluir proyectos cerrados"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:166
-msgid ""
-"Select acknowledgment blocks by category. Texts are joined automatically "
-"in a natural narrative order."
-msgstr ""
-"Selecciona bloques de agradecimiento por categoría. Los textos se unen "
-"automáticamente en un orden narrativo natural."
+msgid "Select acknowledgment blocks by category. Texts are joined automatically in a natural narrative order."
+msgstr "Selecciona bloques de agradecimiento por categoría. Los textos se unen automáticamente en un orden narrativo natural."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:173
 msgid "Include inactive blocks"
 msgstr "Incluir bloques inactivos"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:211
-msgid ""
-"Select the authors for this manuscript. Competing interests are detected "
-"automatically from member records."
+msgid "Select the authors for this manuscript. Competing interests are detected automatically from member records."
 msgstr ""
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:220
@@ -1010,12 +991,8 @@ msgstr "Cargar"
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:229
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:353
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:495
-msgid ""
-"No recent Author Order generation found. Generate Author Order first, or "
-"select manually."
-msgstr ""
-"No se encontró ningún orden de autores reciente. Genera primero el orden "
-"de autores o selecciona manualmente."
+msgid "No recent Author Order generation found. Generate Author Order first, or select manually."
+msgstr "No se encontró ningún orden de autores reciente. Genera primero el orden de autores o selecciona manualmente."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:237
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:360
@@ -1034,24 +1011,16 @@ msgid "Include extended disclaimer"
 msgstr "Incluir declaración ampliada"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:300
-msgid ""
-"adds: \"given that the company had no role in study design, funding, and "
-"data analysis\""
-msgstr ""
-"añade: \"dado que la empresa no tuvo ningún papel en el diseño del "
-"estudio, la financiación ni el análisis de datos\""
+msgid "adds: \"given that the company had no role in study design, funding, and data analysis\""
+msgstr "añade: \"dado que la empresa no tuvo ningún papel en el diseño del estudio, la financiación ni el análisis de datos\""
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:308
 msgid "Analyze & Generate"
 msgstr "Analizar y Generar"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:335
-msgid ""
-"Assign CRediT roles to authors and generate the Author Contributions "
-"section."
-msgstr ""
-"Asigna roles CRediT a los autores y genera la sección de Contribuciones "
-"de Autoría."
+msgid "Assign CRediT roles to authors and generate the Author Contributions section."
+msgstr "Asigna roles CRediT a los autores y genera la sección de Contribuciones de Autoría."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:414
 msgid "Role assignment matrix"
@@ -1416,17 +1385,8 @@ msgid "No grants found."
 msgstr "No se han encontrado proyectos."
 
 #: tools/manuscriptforge/templates/manuscriptforge/home.html:7
-msgid ""
-"ManuscriptForge helps the team build the standard sections of research "
-"manuscripts: author lists, affiliations, funding, acknowledgements, and "
-"declarations. Manage the group directory here, then generate ready-to-"
-"paste text for any manuscript."
-msgstr ""
-"ManuscriptForge ayuda al equipo a construir las secciones estándar de los"
-" manuscritos de investigación: listas de autores, afiliaciones, "
-"financiación, agradecimientos y declaraciones. Gestiona aquí el "
-"directorio del grupo y genera texto listo para pegar en cualquier "
-"manuscrito."
+msgid "ManuscriptForge helps the team build the standard sections of research manuscripts: author lists, affiliations, funding, acknowledgements, and declarations. Manage the group directory here, then generate ready-to-paste text for any manuscript."
+msgstr "ManuscriptForge ayuda al equipo a construir las secciones estándar de los manuscritos de investigación: listas de autores, afiliaciones, financiación, agradecimientos y declaraciones. Gestiona aquí el directorio del grupo y genera texto listo para pegar en cualquier manuscrito."
 
 #: tools/manuscriptforge/templates/manuscriptforge/home.html:14
 msgid "View members"
@@ -1539,12 +1499,8 @@ msgid "Last name"
 msgstr "Apellidos"
 
 #: tools/manuscriptforge/templates/manuscriptforge/member_form.html:27
-msgid ""
-"How this person appears in author lists. E.g. \"J. Castilla\" or "
-"\"Joaquín Castilla\"."
-msgstr ""
-"Cómo aparece esta persona en las listas de autores. P. ej. \"J. "
-"Castilla\" o \"Joaquín Castilla\"."
+msgid "How this person appears in author lists. E.g. \"J. Castilla\" or \"Joaquín Castilla\"."
+msgstr "Cómo aparece esta persona en las listas de autores. P. ej. \"J. Castilla\" o \"Joaquín Castilla\"."
 
 #: tools/manuscriptforge/templates/manuscriptforge/member_form.html:35
 msgid "Used in Author Contributions (CRediT). E.g. \"J.C.\", \"C.M.D.D.\""
@@ -1769,20 +1725,12 @@ msgid "Select at least one protocol."
 msgstr "Selecciona al menos un protocolo."
 
 #: tools/methods/templates/methods/index.html:8
-msgid ""
-"Select and parametrize experimental protocols to generate Methods "
-"sections for manuscripts."
-msgstr ""
-"Selecciona y parametriza protocolos experimentales para generar secciones "
-"de Métodos para manuscritos."
+msgid "Select and parametrize experimental protocols to generate Methods sections for manuscripts."
+msgstr "Selecciona y parametriza protocolos experimentales para generar secciones de Métodos para manuscritos."
 
 #: tools/methods/templates/methods/index.html:14
-msgid ""
-"You can browse and configure protocols, but generating the Methods "
-"section requires editor or admin access."
-msgstr ""
-"Puedes explorar y configurar protocolos, pero generar la sección de Métodos "
-"requiere acceso de editor o administrador."
+msgid "You can browse and configure protocols, but generating the Methods section requires editor or admin access."
+msgstr "Puedes explorar y configurar protocolos, pero generar la sección de Métodos requiere acceso de editor o administrador."
 
 #: tools/methods/templates/methods/index.html:22
 msgid "Available Protocols"
@@ -1820,16 +1768,10 @@ msgstr "Sugerencia"
 msgid "PK digestion is typically performed before this protocol."
 msgstr "La digestión con PK se realiza habitualmente antes de este protocolo."
 
+#: (prompt-12) tools/export/templates/export/composer.html
 #: tools/methods/templates/methods/index.html:86
 msgid "Preview"
 msgstr "Vista previa"
-
-#~ msgid "Unauthorized. Admin access required."
-#~ msgstr "Acceso no autorizado. Se requiere rol de administrador."
-
-#~ msgid "Unauthorized. Editor access required."
-#~ msgstr "Acceso no autorizado. Se requiere rol de editor."
-
 
 #: tools/export/templates/export/composer.html
 msgid "Manuscript Composer"
@@ -1850,10 +1792,6 @@ msgstr "Secciones Disponibles"
 #: tools/export/templates/export/composer.html
 msgid "Author Order & Affiliations"
 msgstr "Orden de Autores y Afiliaciones"
-
-#: tools/export/templates/export/composer.html
-msgid "Author Contributions (CRediT)"
-msgstr "Contribuciones de Autores (CRediT)"
 
 #: tools/export/templates/export/composer.html
 msgid "Methods Section"
@@ -1940,10 +1878,6 @@ msgid "No exports yet. Use the Manuscript Composer or export individual sections
 msgstr "Aún no hay exportaciones. Usa el Compositor de Manuscrito o exporta secciones individuales."
 
 #: tools/export/templates/export/download.html
-msgid "Created"
-msgstr "Creado"
-
-#: tools/export/templates/export/download.html
 msgid "Sections"
 msgstr "Secciones"
 
@@ -1951,7 +1885,7 @@ msgstr "Secciones"
 msgid "Downloads"
 msgstr "Descargas"
 
-#: tools/export/templates/export/download.html
+#: (prompt-12) tools/export/templates/export/download.html
 msgid "Expired"
 msgstr "Caducado"
 
@@ -1999,86 +1933,321 @@ msgstr "Por favor, genera esta sección primero."
 msgid "Please generate the Methods section first."
 msgstr "Por favor, genera la sección de Métodos primero."
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Generate publication-ready manuscripts with journal-specific formatting."
 msgstr "Genera manuscritos listos para publicación con formato específico de cada revista."
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Journal Template"
 msgstr "Plantilla de Revista"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Target Journal"
 msgstr "Revista Objetivo"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Manuscript Details"
 msgstr "Detalles del Manuscrito"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "(Publication Ready)"
 msgstr "(Listo para Publicación)"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Word Document"
 msgstr "Documento Word"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Source"
 msgstr "Fuente"
 
-#: tools/export/templates/export/composer.html (prompt-12)
-msgid "Preview"
-msgstr "Vista previa"
-
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Use ↑↓ to reorder. Only checked, generated sections appear."
 msgstr "Usa ↑↓ para reordenar. Solo aparecen las secciones marcadas y generadas."
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Generate All Formats"
 msgstr "Generar Todos los Formatos"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Validate Journal Requirements"
 msgstr "Validar Requisitos de la Revista"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Requirements Check"
 msgstr "Verificación de Requisitos"
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Validation failed. Please try again."
 msgstr "Error en la validación. Por favor, inténtalo de nuevo."
 
-#: tools/export/templates/export/composer.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/composer.html
 msgid "Generating…"
 msgstr "Generando…"
 
-#: tools/export/templates/export/download.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/download.html
 msgid "Total"
 msgstr "Total"
 
-#: tools/export/templates/export/download.html (prompt-12)
-msgid "Active"
-msgstr "Activas"
-
-#: tools/export/templates/export/download.html (prompt-12)
-msgid "Expired"
-msgstr "Caducadas"
-
-#: tools/export/templates/export/download.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/download.html
 msgid "Back Up to Cloud"
 msgstr "Respaldar en la Nube"
 
-#: tools/export/templates/export/download.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/download.html
 msgid "All Formats"
 msgstr "Todos los Formatos"
 
-#: tools/export/templates/export/download.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/download.html
 msgid "All Status"
 msgstr "Todos los Estados"
 
-#: tools/export/templates/export/download.html (prompt-12)
+#: (prompt-12) tools/export/templates/export/download.html
 msgid "Cloud backup logged. Google Drive integration requires API credentials — see deployment documentation."
 msgstr "Respaldo en la nube registrado. La integración con Google Drive requiere credenciales de API — consulta la documentación de despliegue."
+
+msgid "Email about the extension"
+msgstr "Email sobre la extensión"
+
+msgid "Journal Club responsible"
+msgstr "Responsable de Journal Club"
+
+msgid "View as"
+msgstr "Ver como"
+
+msgid "See exactly what this user sees, with their own role and permissions"
+msgstr "Ver exactamente lo que ve este usuario, con su rol y sus permisos"
+
+msgid "Sends each selected user a ready-to-follow email: what the extension does, how to install it, their key, and the .zip (or a download link)."
+msgstr "Envía a cada usuario seleccionado un email listo para seguir: qué hace la extensión, cómo instalarla, su clave y el .zip (o un enlace de descarga)."
+
+msgid "Recipients"
+msgstr "Destinatarios"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Extension key — admin"
+msgstr "Clave de la extensión — admin"
+
+msgid "Extension key — other users"
+msgstr "Clave de la extensión — resto de usuarios"
+
+msgid "Download extension (.zip)"
+msgstr "Descargar la extensión (.zip)"
+
+msgid "Force PrionVault migrations"
+msgstr "Forzar migraciones de PrionVault"
+
+msgid "PrionVault Glossary"
+msgstr "Glosario de PrionVault"
+
+msgid "Manage"
+msgstr "Gestionar"
+
+msgid "Manage biomedical Spanish-English terminology, import updates, and improve summaries with glossary context."
+msgstr "Gestiona la terminología biomédica español-inglés, importa actualizaciones y mejora los resúmenes con el contexto del glosario."
+
+msgid "Database Admin"
+msgstr "Base de datos"
+
+msgid "Database Management"
+msgstr "Base de datos"
+
+msgid "Connection Health"
+msgstr "Estado de la conexión"
+
+msgid "DATABASE_URL not set — running in CSV-only mode."
+msgstr "DATABASE_URL no está definida: funcionando solo con CSV."
+
+msgid "PostgreSQL unreachable."
+msgstr "No se puede conectar con PostgreSQL."
+
+msgid "DB Size"
+msgstr "Tamaño de la BD"
+
+msgid "Active Connections"
+msgstr "Conexiones activas"
+
+msgid "Pool Size"
+msgstr "Tamaño del pool"
+
+msgid "Version"
+msgstr "Versión"
+
+msgid "Table Statistics"
+msgstr "Tablas"
+
+msgid "Table"
+msgstr "Tabla"
+
+msgid "Rows"
+msgstr "Filas"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Last Vacuum"
+msgstr "Último vacuum"
+
+msgid "Last Analyze"
+msgstr "Último analyze"
+
+msgid "No table data available."
+msgstr "No hay datos de tablas."
+
+msgid "Run VACUUM ANALYZE on all tables?"
+msgstr "¿Ejecutar VACUUM ANALYZE en todas las tablas?"
+
+msgid "Run VACUUM ANALYZE"
+msgstr "Ejecutar VACUUM ANALYZE (mantenimiento)"
+
+msgid "Create Backup Now"
+msgstr "Crear copia ahora"
+
+msgid "Filename"
+msgstr "Fichero"
+
+msgid "Delete this backup?"
+msgstr "¿Borrar esta copia?"
+
+msgid "No backups yet. Click \"Create Backup Now\" to start."
+msgstr "No hay ninguna copia en el servidor ahora mismo (es lo normal: se borran al subirlas a Dropbox)."
+
+msgid "Backups in Dropbox"
+msgstr "Copias en Dropbox"
+
+msgid "Latest:"
+msgstr "Última:"
+
+msgid "files retained"
+msgstr "ficheros conservados"
+
+msgid "retention"
+msgstr "retención"
+
+msgid "90 daily + 24 monthly"
+msgstr "90 diarias + 24 mensuales"
+
+msgid "Dropbox path"
+msgstr "Carpeta de Dropbox"
+
+msgid "No Dropbox backups found yet. The next scheduled run (or \"Create Backup Now\") will populate this folder."
+msgstr "Todavía no hay copias en Dropbox. La próxima copia programada (o «Crear copia ahora») llenará esta carpeta."
+
+msgid "Live Monitor"
+msgstr "Monitor en vivo"
+
+msgid "Idle"
+msgstr "Parado"
+
+msgid "Start"
+msgstr "Iniciar"
+
+msgid "Connections"
+msgstr "Conexiones"
+
+msgid "Pool Out"
+msgstr "Pool en uso"
+
+msgid "Tables"
+msgstr "Tablas"
+
+msgid "Click Refresh to load"
+msgstr "Pulsa Actualizar para cargar"
+
+msgid "Index Usage"
+msgstr "Uso de índices"
+
+msgid "Index"
+msgstr "Índice"
+
+msgid "Scans"
+msgstr "Lecturas"
+
+msgid "Tuples Read"
+msgstr "Filas leídas"
+
+msgid "Back to Admin"
+msgstr "Volver a administración"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "Updating every 10 s"
+msgstr "Actualizando cada 10 s"
+
+msgid "Receives the \"please consider this for Journal Club\" email when someone requests it from an article not yet marked for JC."
+msgstr "Recibe el email «por favor, considera esto para Journal Club» cuando alguien lo pide desde un artículo que aún no está marcado para JC."
+
+msgid "PrionVault user-admin"
+msgstr "Administrador de usuarios de PrionVault"
+
+msgid "Gives access to PrionVault's own user-management mini-panel (Miscelánea → Administración), independent of this global role — lets them manage accounts WITHOUT the rest of the admin panel (backups, database, other tools)."
+msgstr "Da acceso al mini-panel de usuarios de PrionVault (Miscelánea → Administración), independiente de este rol global: permite gestionar cuentas SIN el resto del panel de administración (copias, base de datos, otras herramientas)."
+
+msgid "API Integration Dashboard"
+msgstr "Panel de APIs externas"
+
+msgid "External API Dashboard"
+msgstr "Panel de APIs externas"
+
+msgid "Usage Analytics"
+msgstr "Uso"
+
+msgid "API Calls Today"
+msgstr "Llamadas hoy"
+
+msgid "Enrichments (7 days)"
+msgstr "Enriquecimientos (7 días)"
+
+msgid "Success Rate"
+msgstr "Tasa de éxito"
+
+msgid "Cache Hit Rate"
+msgstr "Aciertos de caché"
+
+msgid "API Health"
+msgstr "Estado de las APIs"
+
+msgid "Background Jobs"
+msgstr "Trabajos en segundo plano"
+
+msgid "Bulk Enrich"
+msgstr "Enriquecer en lote"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Progress"
+msgstr "Progreso"
+
+msgid "Connectivity Tests"
+msgstr "Pruebas de conexión"
+
+msgid "Basic Test"
+msgstr "Prueba básica"
+
+msgid "Live API Test"
+msgstr "Prueba real de las APIs"
+
+msgid "Recent Activity"
+msgstr "Actividad reciente"
+
+msgid "Start Bulk Enrichment"
+msgstr "Iniciar enriquecimiento en lote"
+
+msgid "Criteria (JSON, optional)"
+msgstr "Criterios (JSON, opcional)"
+
+msgid "Max Publications"
+msgstr "Máx. publicaciones"
+
+msgid "Max Concurrent"
+msgstr "Máx. simultáneas"
+
+#~ msgid "Unauthorized. Admin access required."
+#~ msgstr "Acceso no autorizado. Se requiere rol de administrador."
+
+#~ msgid "Unauthorized. Editor access required."
+#~ msgstr "Acceso no autorizado. Se requiere rol de editor."
+
