@@ -111,15 +111,40 @@ class BackupManager:
                 })
         return backups
 
-    def cleanup_old_backups(self, keep: int = 10) -> int:
-        """Delete oldest backups beyond `keep` count.  Returns number deleted."""
+    def cleanup_old_backups(self, keep: Optional[int] = None) -> int:
+        """Delete old LOCAL backup files. Returns number deleted.
+
+        The copies that count live in Dropbox (with their own retention).
+        Each local file is a full dump — gigabytes — sitting on the app's
+        volume, which is billed per GB and whose file cache is billed as
+        memory; ten of them were most of that volume. So only the newest
+        local file is kept (BACKUP_LOCAL_KEEP, default 1) — plus, as a
+        safety net, any file that is NOT in Dropbox (an upload that failed),
+        up to the old limit of 10."""
+        if keep is None:
+            try:
+                keep = max(1, int(os.environ.get("BACKUP_LOCAL_KEEP", "1")))
+            except ValueError:
+                keep = 1
         files = sorted(
             (f for f in BACKUP_DIR.iterdir() if f.suffix in (".gz", ".zip")),
             key=lambda f: f.stat().st_mtime,
             reverse=True,
         )
+        in_dropbox = None
+        if self._dropbox_configured():
+            try:
+                in_dropbox = {e["name"] for e in self._list_dropbox_entries()}
+            except Exception as e:
+                logger.warning("cleanup_old_backups: could not list Dropbox (%s) — keeping local copies", e)
+        if in_dropbox is None:
+            doomed = files[10:]                      # cannot verify: old behaviour
+        else:
+            doomed = [f for f in files[keep:] if f.name in in_dropbox]
+            orphans = [f for f in files[keep:] if f.name not in in_dropbox]
+            doomed += orphans[9:]                    # never more than ~10 unverified files
         deleted = 0
-        for old in files[keep:]:
+        for old in doomed:
             try:
                 old.unlink()
                 deleted += 1

@@ -123,6 +123,9 @@ def start_cleanup(delay_s: float = 120.0) -> None:
             if db.is_configured():
                 run_once("db_cleanup_dup_unique", drop_duplicate_unique_constraints, db.engine)
                 run_once("db_cleanup_scimago_slim", slim_journal_ranking, db.engine)
+                # Old local backup files (already in Dropbox) off the app's volume.
+                from database.backup import BackupManager
+                run_once("db_cleanup_local_backups", BackupManager().cleanup_old_backups)
         except Exception as exc:
             logger.warning("db_cleanup failed: %s", exc)
     threading.Thread(target=run, name="db-cleanup", daemon=True).start()

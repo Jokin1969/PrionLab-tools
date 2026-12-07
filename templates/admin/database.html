@@ -83,12 +83,16 @@
   <!-- ── Backups ───────────────────────────────────────────────────────── -->
   <section class="card mb-1" id="db-backups">
     <div class="card-header-row">
-      <h2 class="card-title">{{ _('Backups') }}</h2>
+      <h2 class="card-title">Copias en el servidor (temporales)</h2>
       <form method="POST" action="{{ url_for('admin.trigger_backup') }}">
         <button type="submit" class="btn btn--primary btn--sm">&#128190; {{ _('Create Backup Now') }}</button>
       </form>
     </div>
 
+    <p style="color:#666;font-size:.85rem;margin:.25rem 0 .75rem;">
+      Las copias que cuentan son las de Dropbox (sección siguiente). Aquí solo se guarda la última, de paso,
+      antes de subirla; las anteriores se borran solas para no ocupar disco ni memoria del servidor.
+    </p>
     {% if backups %}
     <div class="table-wrapper">
       <table class="data-table">

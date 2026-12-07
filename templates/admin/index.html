@@ -107,13 +107,13 @@
           <td class="au-last" data-label="Último acceso">{{ user.last_login or '—' }}</td>
           <td class="actions-cell">
             <a href="{{ url_for('admin.edit_user', username=user.username) }}"
-               class="btn btn--sm btn--secondary btn--icon" title="{{ _('Edit') }}">✏</a>
+               class="btn btn--sm btn--secondary btn--icon" data-label="Editar" title="{{ _('Edit') }}">✏</a>
 
             {% if user.role != 'admin' and user.username != session.get('username') and user.active == 'true' %}
               <form method="POST"
                     action="{{ url_for('admin.impersonate_user', username=user.username) }}"
                     style="display:inline">
-                <button type="submit" class="btn btn--sm btn--secondary btn--icon"
+                <button type="submit" class="btn btn--sm btn--secondary btn--icon" data-label="Ver como"
                         title="{{ _('View as') }} — {{ _('See exactly what this user sees, with their own role and permissions') }}">
                   👁
                 </button>
@@ -124,7 +124,7 @@
                   action="{{ url_for('admin.reset_password', username=user.username) }}"
                   style="display:inline"
                   data-confirm="🔑 ¿Restablecer? Pulsa otra vez">
-              <button type="submit" class="btn btn--sm btn--warning btn--icon" title="Restablecer contraseña: genera una contraseña nueva aleatoria (12 caracteres) y te la muestra UNA sola vez. La anterior deja de funcionar al instante. No se envía nada al usuario: cópiala y pásasela tú por un canal seguro (en persona, mensaje directo). Tú no tienes que inventar ninguna. El usuario entra con su usuario o email y esa contraseña, y en ese primer acceso se le pide elegir una propia. Si prefieres no manejar contraseñas, usa el botón 📧 (enlace por email).">🔑</button>
+              <button type="submit" class="btn btn--sm btn--warning btn--icon" data-label="Contraseña" title="Restablecer contraseña: genera una contraseña nueva aleatoria (12 caracteres) y te la muestra UNA sola vez. La anterior deja de funcionar al instante. No se envía nada al usuario: cópiala y pásasela tú por un canal seguro (en persona, mensaje directo). Tú no tienes que inventar ninguna. El usuario entra con su usuario o email y esa contraseña, y en ese primer acceso se le pide elegir una propia. Si prefieres no manejar contraseñas, usa el botón 📧 (enlace por email).">🔑</button>
             </form>
 
             {% if user.email %}
@@ -132,7 +132,7 @@
                   action="{{ url_for('admin.send_reset_link', username=user.username) }}"
                   style="display:inline"
                   data-confirm="📧 ¿Enviar a {{ user.email }}? Pulsa otra vez">
-              <button type="submit" class="btn btn--sm btn--secondary btn--icon"
+              <button type="submit" class="btn btn--sm btn--secondary btn--icon" data-label="Enlace"
                       title="Enviar enlace por email: el usuario recibe un enlace (válido 72 h, de un solo uso) para elegir él mismo su contraseña, el mismo de «¿Olvidaste tu contraseña?». Tú no ves ni pasas ninguna contraseña, y la actual sigue funcionando hasta que lo use. Útil si ha olvidado la contraseña o si su cuenta es nueva.">📧</button>
             </form>
             {% endif %}
@@ -141,6 +141,7 @@
                   action="{{ url_for('admin.toggle_user', username=user.username) }}"
                   style="display:inline">
               <button type="submit" class="btn btn--sm btn--icon"
+                      data-label="{{ 'Desactivar' if user.active == 'true' else 'Activar' }}"
                       title="{{ _('Deactivate') if user.active == 'true' else _('Activate') }}">
                 {{ '⏸' if user.active == 'true' else '▶' }}
               </button>
@@ -150,8 +151,8 @@
               <form method="POST"
                     action="{{ url_for('admin.delete_user_route', username=user.username) }}"
                     style="display:inline"
-                    onsubmit="return confirm('{{ _('Are you sure you want to delete this user?') }}')">
-                <button type="submit" class="btn btn--sm btn--danger btn--icon" title="{{ _('Delete') }}">🗑</button>
+                    data-confirm="🗑 ¿Borrar a {{ user.username }}? Pulsa otra vez">
+                <button type="submit" class="btn btn--sm btn--danger btn--icon" data-label="Borrar" title="{{ _('Delete') }}">🗑</button>
               </form>
             {% else %}
               <button class="btn btn--sm btn--danger btn--icon" disabled
@@ -246,15 +247,15 @@
 
     <div class="system-card">
       <div class="system-card__label">🧩 {{ _('Extension key — admin') }}</div>
-      <div class="system-card__value {{ 'value--ok' if ext_admin_key else 'value--err' }}" style="font-family:monospace;font-size:12px;word-break:break-all;">
-        {% if ext_admin_key %}{{ ext_admin_key }}{% else %}✗ {{ _('PRIONVAULT_EXTENSION_API_KEY not set') }}{% endif %}
+      <div class="system-card__value {{ 'value--ok' if ext_admin_key else '' }}" style="font-family:monospace;font-size:12px;word-break:break-all;">
+        {% if ext_admin_key %}{{ ext_admin_key }}{% else %}<span style="font-family:inherit;color:#6b7280;">Sin clave compartida (cada usuario usa su clave personal)</span>{% endif %}
       </div>
     </div>
 
     <div class="system-card">
       <div class="system-card__label">🧩 {{ _('Extension key — other users') }}</div>
-      <div class="system-card__value {{ 'value--ok' if ext_reader_key else 'value--err' }}" style="font-family:monospace;font-size:12px;word-break:break-all;">
-        {% if ext_reader_key %}{{ ext_reader_key }}{% else %}✗ {{ _('PRIONVAULT_EXTENSION_READER_KEY not set') }}{% endif %}
+      <div class="system-card__value {{ 'value--ok' if ext_reader_key else '' }}" style="font-family:monospace;font-size:12px;word-break:break-all;">
+        {% if ext_reader_key %}{{ ext_reader_key }}{% else %}<span style="font-family:inherit;color:#6b7280;">Sin clave compartida (cada usuario usa su clave personal)</span>{% endif %}
       </div>
     </div>
   </div>
