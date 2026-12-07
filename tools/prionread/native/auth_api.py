@@ -57,7 +57,7 @@ def auth_login():
 @prionread_bp.route("/api/auth/me", methods=["GET"])
 @pr_auth
 def auth_me():
-    return jsonify({"user": current_user()})
+    return jsonify({"user": current_user(), "native": True})
 
 
 @prionread_bp.route("/api/auth/change-password", methods=["POST"])

@@ -8,9 +8,34 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Ask the server who is logged in. When PrionRead is served natively by
+    // PrionLab the PrionLab session answers (no separate login); with the
+    // old Node backend the stored token does. A plain fetch, not the axios
+    // instance: its 401 handler would bounce the login page to itself.
     const storedUser = authService.getCurrentUser();
-    if (storedUser) setUser(storedUser);
-    setLoading(false);
+    const token = localStorage.getItem('token');
+    const base = import.meta.env.VITE_API_URL || '/prionread/api';
+    fetch(`${base}/auth/me`, {
+      credentials: 'same-origin',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.user) {
+          setUser(data.user);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          if (data.native) {
+            localStorage.setItem('pr_native', '1');
+            if (!token) localStorage.setItem('token', 'session');
+          } else {
+            localStorage.removeItem('pr_native');
+          }
+        } else if (storedUser && !localStorage.getItem('pr_native')) {
+          setUser(storedUser);
+        }
+      })
+      .catch(() => { if (storedUser) setUser(storedUser); })
+      .finally(() => setLoading(false));
   }, []);
 
   const login = async (email, password) => {
@@ -20,8 +45,12 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    const native = localStorage.getItem('pr_native');
     authService.logout();
+    localStorage.removeItem('pr_native');
     setUser(null);
+    // Native: the session is PrionLab's, so log out there.
+    if (native) window.location.href = '/logout';
   };
 
   const updateUser = (patch) => {

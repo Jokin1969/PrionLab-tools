@@ -20,9 +20,11 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
+      const native = localStorage.getItem('pr_native');
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      window.location.href = '/prionread/login';
+      // Native: the PrionLab session ended — its login page brings us back.
+      window.location.href = native ? '/login?next=/prionread/' : '/prionread/login';
     }
     return Promise.reject(error);
   }
