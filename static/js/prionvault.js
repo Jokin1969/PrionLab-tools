@@ -2020,6 +2020,7 @@
         <div style="font-size:12.5px;color:#166534;line-height:1.7;">
           Packs procesados: <b>${totals.packs ?? '—'}</b><br>
           Artículos casados: <b>${totals.matched ?? '—'}</b><br>
+          ${totals.refs_linked ? `Referencias de texto libre vinculadas: <b>${totals.refs_linked}</b><br>` : ''}
           Añadidos a "Introducción": <b>${totals.intro_added ?? 0}</b>
           <span style="color:#15803d;opacity:0.7;">
             (${totals.intro_skipped ?? 0} ya estaban)

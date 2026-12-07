@@ -381,6 +381,13 @@ def sync_all() -> dict:
     results = []
     totals  = {"packs": 0, "intro_added": 0, "general_added": 0,
                "intro_skipped": 0, "general_skipped": 0, "matched": 0}
+    # Free-text references whose article is now in PrionVault become linked
+    # ones first (this used to need a button in the admin panel). Idempotent.
+    try:
+        linked = pp_models.migrate_free_refs_to_linked()
+        totals["refs_linked"] = int(linked.get("converted") or 0)
+    except Exception as exc:
+        logger.warning("prionpack_sync: linking free-text references failed: %s", exc)
     for pack in pp_models.list_packages():
         r = sync_pack(pack)
         results.append(r)
