@@ -80,6 +80,39 @@ def drop_duplicate_unique_constraints(engine, batch: int = 20) -> int:
     return dropped
 
 
+def slim_journal_ranking(engine) -> dict:
+    """One-off: empty journal_ranking.categories (the per-journal category
+    list SCImago imports used to store and nothing ever read — roughly half
+    of a 440 MB table) and give the space back. Year by year, so no long
+    lock; the final VACUUM FULL locks only this table for a few seconds.
+    Does nothing once the column is empty."""
+    with engine.connect() as conn:
+        if not conn.execute(text(
+                "SELECT to_regclass('public.journal_ranking') IS NOT NULL")).scalar():
+            return {"skipped": "no table"}
+        if not conn.execute(text(
+                "SELECT 1 FROM journal_ranking WHERE categories IS NOT NULL "
+                "AND source <> 'manual' LIMIT 1")).first():
+            return {"skipped": "already slim"}
+        before = conn.execute(text("SELECT pg_total_relation_size('journal_ranking')")).scalar() or 0
+        years = [r[0] for r in conn.execute(text(
+            "SELECT DISTINCT year FROM journal_ranking ORDER BY year"))]
+    cleared = 0
+    for y in years:
+        with engine.begin() as conn:
+            cleared += conn.execute(text(
+                "UPDATE journal_ranking SET categories = NULL "
+                "WHERE year = :y AND categories IS NOT NULL AND source <> 'manual'"),
+                {"y": y}).rowcount or 0
+        time.sleep(0.2)
+    with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
+        conn.execute(text("VACUUM (FULL, ANALYZE) journal_ranking"))
+        after = conn.execute(text("SELECT pg_total_relation_size('journal_ranking')")).scalar() or 0
+    info = {"rows": cleared, "before_mb": round(before / 1048576, 1), "after_mb": round(after / 1048576, 1)}
+    logger.info("db_cleanup: journal_ranking slimmed %s", info)
+    return info
+
+
 def start_cleanup(delay_s: float = 120.0) -> None:
     """Background thread, one gunicorn worker at a time."""
     def run():
@@ -89,6 +122,7 @@ def start_cleanup(delay_s: float = 120.0) -> None:
             from database.singleton import run_once
             if db.is_configured():
                 run_once("db_cleanup_dup_unique", drop_duplicate_unique_constraints, db.engine)
+                run_once("db_cleanup_scimago_slim", slim_journal_ranking, db.engine)
         except Exception as exc:
             logger.warning("db_cleanup failed: %s", exc)
     threading.Thread(target=run, name="db-cleanup", daemon=True).start()

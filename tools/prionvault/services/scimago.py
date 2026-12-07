@@ -374,7 +374,10 @@ def _upsert(batch: list[dict], progress=None) -> None:
                 "co": r["country"], "yr": r["year"],
                 "bq": r["best_quartile"], "bc": r["best_category"],
                 "bp": r["best_percentile"], "bd": r["best_decile"],
-                "cats": _json.dumps(r["categories"]), "sjr": r["sjr"],
+                # The full category list is no longer stored: nothing reads it
+                # (best_category/quartile/percentile are kept) and it was about
+                # half of the table. The raw CSV stays in Dropbox.
+                "cats": None, "sjr": r["sjr"],
             } for r in chunk])
             if progress:
                 progress(min(i + CHUNK, total), total)
