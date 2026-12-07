@@ -242,6 +242,14 @@ def _upload_pdf(dropbox_path: str, content: bytes) -> None:
     )
 
 
+def _ocr_jobs() -> int:
+    """Parallel OCR workers per PDF (env OCR_JOBS, default 3, 1–16)."""
+    try:
+        return max(1, min(16, int(os.getenv("OCR_JOBS", "3"))))
+    except ValueError:
+        return 3
+
+
 def _make_searchable(input_bytes: bytes) -> tuple[Optional[bytes], str]:
     """Run ocrmypdf on `input_bytes`. Returns (new_pdf_bytes, status).
     status is one of:
@@ -292,6 +300,10 @@ def _make_searchable(input_bytes: bytes) -> tuple[Optional[bytes], str]:
                 progress_bar=False,
                 quiet=True,
                 use_threads=True,
+                # Without a cap ocrmypdf starts one worker per CPU the
+                # host offers (22 at once on Railway): a burst of CPU and
+                # memory that is billed and buys little for one article.
+                jobs=_ocr_jobs(),
                 # Use English by default; Tesseract supports adding more
                 # via OCRMYPDF_LANG env var (e.g. "eng+spa") if needed.
                 language=os.getenv("OCRMYPDF_LANG", "eng"),
