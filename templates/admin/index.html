@@ -2,10 +2,20 @@
 
 {% block title %}{{ _('Admin Panel') }} — PrionLab Tools{% endblock %}
 
+{% block head_extra %}
+<link rel="stylesheet" media="(max-width: 800px)" href="{{ url_for('static', filename='css/admin_mobile.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="page-header">
   <h1>{{ _('Admin Panel') }}</h1>
 </div>
+<nav class="admin-quicknav" aria-label="Secciones de administración"
+     style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;">
+  <a href="{{ url_for('admin.index') }}" class="btn btn--sm btn--primary">⚙ Usuarios y sistema</a>
+  <a href="{{ url_for('admin.database_dashboard') }}" class="btn btn--sm btn--secondary">📊 Base de datos · Espacio y memoria</a>
+  <a href="{{ url_for('admin.api_dashboard') }}" class="btn btn--sm btn--secondary">🌐 API</a>
+</nav>
 
 {# ── Password reset — shown prominently, once ────────────────────────────── #}
 {% with pw_msgs = get_flashed_messages(category_filter=['password_reset']) %}
@@ -57,7 +67,7 @@
 <section class="admin-section">
   <div class="admin-section__header">
     <h2>{{ _('Users') }}</h2>
-    <div style="display:flex;gap:8px;">
+    <div class="admin-head-actions" style="display:flex;gap:8px;">
       <button type="button" id="btn-open-ext-email" class="btn btn--secondary btn--sm">
         🧩 {{ _('Email about the extension') }}
       </button>
@@ -66,7 +76,7 @@
   </div>
 
   <div class="table-responsive">
-    <table class="data-table">
+    <table class="data-table admin-users">
       <thead>
         <tr>
           <th>{{ _('Username') }}</th>
@@ -84,21 +94,17 @@
       <tbody>
         {% for user in users %}
         <tr class="{{ 'row--inactive' if user.active == 'false' else '' }}">
-          <td><code>{{ user.username }}</code></td>
-          <td><span class="cell-ellipsis" title="{{ user.full_name }}">{{ user.full_name }}</span></td>
-          <td><span class="cell-ellipsis" title="{{ user.email }}">{{ user.email }}</span></td>
-          <td><span class="badge badge--{{ user.role }}">{{ user.role }}</span></td>
-          <td>{{ user.language }}</td>
-          <td class="text-center">
+          <td class="au-user"><code>{{ user.username }}</code></td>
+          <td class="au-name"><span class="cell-ellipsis" title="{{ user.full_name }}">{{ user.full_name }}</span></td>
+          <td class="au-email"><span class="cell-ellipsis" title="{{ user.email }}">{{ user.email }}</span></td>
+          <td class="au-role"><span class="badge badge--{{ user.role }}">{{ user.role }}</span></td>
+          <td class="au-lang" data-label="Idioma">{{ user.language }}</td>
+          <td class="text-center au-active" data-label="Activo">
             {{ '✓' if user.active == 'true' else '✗' }}
           </td>
-          <td class="text-center">
-            {{ '✓' if user.is_jc_responsible == 'true' else '' }}
-          </td>
-          <td class="text-center">
-            {{ '✓' if user.is_vc_editor == 'true' else '' }}
-          </td>
-          <td>{{ user.last_login or '—' }}</td>
+          <td class="text-center au-jc" data-label="JC">{{ '✓' if user.is_jc_responsible == 'true' else '' }}</td>
+          <td class="text-center au-vc" data-label="VC">{{ '✓' if user.is_vc_editor == 'true' else '' }}</td>
+          <td class="au-last" data-label="Último acceso">{{ user.last_login or '—' }}</td>
           <td class="actions-cell">
             <a href="{{ url_for('admin.edit_user', username=user.username) }}"
                class="btn btn--sm btn--secondary btn--icon" title="{{ _('Edit') }}">✏</a>

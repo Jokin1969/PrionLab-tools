@@ -1,9 +1,25 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Database Admin') }} — PrionLab Tools{% endblock %}
 
+{% block head_extra %}
+<link rel="stylesheet" media="(max-width: 800px)" href="{{ url_for('static', filename='css/admin_mobile.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="admin-page">
   <h1 class="page-title">&#128202; {{ _('Database Management') }}</h1>
+<nav class="admin-quicknav" aria-label="Secciones de administración"
+     style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;">
+  <a href="{{ url_for('admin.index') }}" class="btn btn--sm btn--secondary">⚙ Usuarios y sistema</a>
+  <a href="{{ url_for('admin.database_dashboard') }}" class="btn btn--sm btn--primary">📊 Base de datos · Espacio y memoria</a>
+  <a href="{{ url_for('admin.api_dashboard') }}" class="btn btn--sm btn--secondary">🌐 API</a>
+</nav>
+  <nav class="db-jump" aria-label="Ir a" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:.85rem;">
+    <a href="#db-space">💾 Espacio y memoria</a> ·
+    <a href="#db-backups">Copias</a> ·
+    <a href="#db-tables">Tablas</a> ·
+    <a href="#db-indexes">Índices</a>
+  </nav>
 
   <!-- ── Health status ─────────────────────────────────────────────────── -->
   <section class="card mb-1">
@@ -25,7 +41,7 @@
 
   {% if health.connected %}
   <!-- ── Table stats ───────────────────────────────────────────────────── -->
-  <section class="card mb-1">
+  <section class="card mb-1" id="db-tables">
     <h2 class="card-title">{{ _('Table Statistics') }}</h2>
     {% if table_stats %}
     <div class="table-wrapper">
@@ -65,7 +81,7 @@
   </section>
 
   <!-- ── Backups ───────────────────────────────────────────────────────── -->
-  <section class="card mb-1">
+  <section class="card mb-1" id="db-backups">
     <div class="card-header-row">
       <h2 class="card-title">{{ _('Backups') }}</h2>
       <form method="POST" action="{{ url_for('admin.trigger_backup') }}">
@@ -210,7 +226,7 @@
   </section>
 
   <!-- ── Space report ─────────────────────────────────────────────────────── -->
-  <section class="card mb-1">
+  <section class="card mb-1" id="db-space">
     <div class="card-header-row">
       <h2 class="card-title">&#128190; Espacio y memoria</h2>
       <div>
@@ -273,7 +289,7 @@
   </script>
 
   <!-- ── Index analysis ────────────────────────────────────────────────── -->
-  <section class="card mb-1">
+  <section class="card mb-1" id="db-indexes">
     <h2 class="card-title">&#128202; {{ _('Index Usage') }}</h2>
     <div class="table-wrapper">
       <table class="data-table" id="indexTable">

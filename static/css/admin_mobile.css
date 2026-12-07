@@ -1,0 +1,56 @@
+/* Admin pages on a phone (≤800px). Linked with a media attribute from the
+   admin templates, so desktop never loads it. */
+
+.page-header h1, .page-title { font-size: 1.35rem !important; line-height: 1.25; }
+.admin-quicknav .btn { flex: 1 1 auto; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+.db-jump a { padding: 6px 2px; }
+
+.admin-section, .card { padding: 14px 12px !important; }
+.admin-section__header, .card-header-row { flex-wrap: wrap; gap: 8px; }
+.admin-head-actions { flex-wrap: wrap; width: 100%; }
+.admin-head-actions .btn { flex: 1 1 auto; min-height: 40px; }
+.card-header-row > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.card-header-row .btn, .admin-section .btn { min-height: 40px; }
+.btn--icon { min-width: 42px; min-height: 42px; font-size: 1.05rem; }
+input, select, textarea { font-size: 16px !important; }      /* no iOS zoom on focus */
+
+/* ── Users: one card per user instead of a ten-column table ───────────── */
+.admin-users thead { display: none; }
+.admin-users, .admin-users tbody { display: block; width: 100%; }
+.admin-users tr {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin: 0 0 10px; background: #fff;
+}
+.admin-users td { display: block; border: none !important; padding: 0 !important; background: none !important; }
+.admin-users .au-name { order: 1; flex: 1 1 60%; font-weight: 700; font-size: 1rem; min-width: 0; }
+.admin-users .au-role { order: 2; margin-left: auto; }
+.admin-users .au-user { order: 3; flex: 1 1 100%; color: #6b7280; }
+.admin-users .au-email { order: 4; flex: 1 1 100%; color: #374151; font-size: .9rem; overflow-wrap: anywhere; }
+.admin-users .cell-ellipsis { max-width: none !important; white-space: normal !important; overflow: visible !important; }
+.admin-users .au-lang, .admin-users .au-active, .admin-users .au-jc, .admin-users .au-vc, .admin-users .au-last {
+  order: 5; font-size: .82rem; color: #374151; text-align: left !important;
+  background: #f3f4f6 !important; border-radius: 999px; padding: 3px 9px !important;
+}
+.admin-users td[data-label]::before { content: attr(data-label) ": "; color: #6b7280; }
+.admin-users .au-jc:empty, .admin-users .au-vc:empty { display: none; }
+.admin-users .actions-cell {
+  order: 9; flex: 1 1 100%; display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 8px;
+  white-space: normal !important; width: auto !important;
+  margin-top: 8px; padding-top: 10px !important; border-top: 1px solid #f3f4f6 !important;
+}
+.admin-users .actions-cell form { display: inline-flex !important; }
+
+/* ── Other tables: scroll sideways inside their card, never the page ──── */
+.table-responsive, .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.system-grid, .db-stats-grid { grid-template-columns: 1fr 1fr !important; }
+
+/* ── Database page: what is used most goes first, long lists are bounded ─ */
+.admin-page { display: flex; flex-direction: column; }
+.admin-page > .page-title { order: -6; }
+.admin-page > .admin-quicknav { order: -5; }
+.admin-page > .db-jump { order: -4; }
+#db-space { order: -3; }
+#db-tables .table-wrapper, #db-indexes .table-wrapper, #db-indexes .table-responsive { max-height: 320px; overflow-y: auto; }
+#sizeReportOut { font-size: 11px !important; max-height: 60vh !important; }
+#db-space .btn { flex: 1 1 auto; }
+.admin-users .actions-cell > * { flex: 0 0 auto; margin: 0 !important; }
