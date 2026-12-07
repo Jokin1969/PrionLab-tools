@@ -59,11 +59,9 @@
   // narrow touch screen, so notes are shown as a plain vertical list. Their
   // desktop position and size are left untouched.
   const isPhone = () => window.matchMedia && window.matchMedia('(max-width: 800px)').matches;
-  function autoGrow(ta) {
-    if (!isPhone()) return;
-    ta.style.height = 'auto';
-    ta.style.height = Math.max(64, ta.scrollHeight + 2) + 'px';
-  }
+  // Phones use the same free board as the desktop (drag by the header,
+  // resize from the corner); the note keeps the size the user gives it.
+  function autoGrow() {}
 
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -461,8 +459,7 @@
     card.appendChild(resizeHandle);
     let resizing = false, rsStartX = 0, rsStartY = 0, rsOrigW = 0, rsOrigH = 0, rsTheta = 0;
     resizeHandle.addEventListener('pointerdown', (ev) => {
-      ev.stopPropagation();
-      if (isPhone()) return;
+      ev.stopPropagation(); ev.preventDefault();
       resizing = true; resizeHandle.setPointerCapture(ev.pointerId);
       rsStartX = ev.clientX; rsStartY = ev.clientY;
       rsOrigW = parseFloat(card.style.width) || card.offsetWidth;
@@ -476,8 +473,8 @@
       const dx = ev.clientX - rsStartX, dy = ev.clientY - rsStartY;
       const localDX = dx * Math.cos(rsTheta) + dy * Math.sin(rsTheta);
       const localDY = -dx * Math.sin(rsTheta) + dy * Math.cos(rsTheta);
-      const w = Math.min(480, Math.max(180, Math.round(rsOrigW + localDX)));
-      const h = Math.min(560, Math.max(160, Math.round(rsOrigH + localDY)));
+      const w = Math.min(720, Math.max(180, Math.round(rsOrigW + localDX)));
+      const h = Math.min(900, Math.max(160, Math.round(rsOrigH + localDY)));
       card.style.width = w + 'px';
       card.style.height = h + 'px';
     });
@@ -503,7 +500,6 @@
     let dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
     head.addEventListener('pointerdown', (ev) => {
       if (ev.target.closest('button')) return;
-      if (isPhone()) return;          // list layout: nothing to drag, keep the desktop position
       dragging = true; head.setPointerCapture(ev.pointerId);
       startX = ev.clientX; startY = ev.clientY;
       origX = parseFloat(card.style.left) || 0; origY = parseFloat(card.style.top) || 0;
@@ -781,7 +777,7 @@
       const nExisting = canvas.querySelectorAll('.hn-card').length;
       // First free slot of a grid, so a new note never covers an existing one.
       let pos_x = 24 + (nExisting % 6) * 26, pos_y = 24 + (nExisting % 6) * 26;
-      if (!isPhone()) {
+      {
         const taken = Array.from(canvas.querySelectorAll('.hn-card')).map(c => ({ x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }));
         const cols = Math.max(1, Math.floor((canvas.clientWidth - 24) / 264));
         for (let i = 0; i < 60; i++) {
