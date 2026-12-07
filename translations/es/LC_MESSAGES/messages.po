@@ -504,7 +504,7 @@ msgstr "Uno o más miembros seleccionados no se han encontrado."
 
 #: tools/manuscriptforge/routes.py:1001
 msgid "None of the selected authors have affiliations. Assign affiliations before generating."
-msgstr ""
+msgstr "Ninguno de los autores seleccionados tiene afiliaciones. Asígnalas antes de generar."
 
 #: tools/manuscriptforge/routes.py:1016
 #, fuzzy
@@ -869,7 +869,7 @@ msgstr "Construye secciones estándar de manuscritos a partir de tu directorio."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:15
 msgid "Only admins and editors can generate sections. You can preview the selector below."
-msgstr ""
+msgstr "Solo los administradores y editores pueden generar secciones. Puedes ver el selector más abajo."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:20
 msgid "Section type"
@@ -898,7 +898,7 @@ msgstr "Contribuciones de Autoría (CRediT)"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:33
 msgid "Select authors in the order they will appear in the manuscript. Affiliations are numbered automatically by first appearance."
-msgstr ""
+msgstr "Selecciona los autores en el orden en que aparecerán en el manuscrito. Las afiliaciones se numeran solas según su primera aparición."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:38
 msgid "Available members"
@@ -976,7 +976,7 @@ msgstr "Incluir bloques inactivos"
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:211
 msgid "Select the authors for this manuscript. Competing interests are detected automatically from member records."
-msgstr ""
+msgstr "Selecciona los autores de este manuscrito. Los conflictos de interés se detectan solos a partir de las fichas de los miembros."
 
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:220
 #: tools/manuscriptforge/templates/manuscriptforge/generate.html:344
@@ -2244,6 +2244,1616 @@ msgstr "Máx. publicaciones"
 
 msgid "Max Concurrent"
 msgstr "Máx. simultáneas"
+
+msgid "AI Assistant"
+msgstr "Asistente de IA"
+
+msgid "AI Publication Discovery"
+msgstr "Descubrimiento de publicaciones con IA"
+
+msgid "AI Suggestions"
+msgstr "Sugerencias de IA"
+
+msgid "AI Tools"
+msgstr "Herramientas de IA"
+
+msgid "AI Writing Assistant"
+msgstr "Asistente de escritura con IA"
+
+msgid "AI generation is currently unavailable — ANTHROPIC_API_KEY is not configured. Text enhancement and quality checks are also disabled."
+msgstr "La generación con IA no está disponible: ANTHROPIC_API_KEY no está configurada. La mejora de texto y las comprobaciones de calidad también están desactivadas."
+
+msgid "AI-assisted introduction builder"
+msgstr "Generador de introducciones con IA"
+
+msgid "API Dashboard"
+msgstr "Panel de APIs"
+
+msgid "Abstract"
+msgstr "Resumen"
+
+msgid "Abstract (English)"
+msgstr "Resumen (inglés)"
+
+msgid "Abstract (Spanish)"
+msgstr "Resumen (español)"
+
+msgid "Abstract saved successfully."
+msgstr "Resumen guardado correctamente."
+
+msgid "Account"
+msgstr "Cuenta"
+
+msgid "Account Info"
+msgstr "Datos de la cuenta"
+
+msgid "Active Labs"
+msgstr "Laboratorios activos"
+
+msgid "Add Author"
+msgstr "Añadir autor"
+
+msgid "Add Funding"
+msgstr "Añadir financiación"
+
+msgid "Add Member"
+msgstr "Añadir miembro"
+
+msgid "Add Publication"
+msgstr "Añadir publicación"
+
+msgid "Add Query"
+msgstr "Añadir consulta"
+
+msgid "Add a term"
+msgstr "Añadir un término"
+
+msgid "Add to Citations"
+msgstr "Añadir a las citas"
+
+msgid "Added"
+msgstr "Añadido"
+
+msgid "Adding…"
+msgstr "Añadiendo…"
+
+msgid "All Areas"
+msgstr "Todas las áreas"
+
+msgid "All Journals"
+msgstr "Todas las revistas"
+
+msgid "All Projects"
+msgstr "Todos los proyectos"
+
+msgid "All journals"
+msgstr "Todas las revistas"
+
+msgid "All years"
+msgstr "Todos los años"
+
+msgid "Already have an account?"
+msgstr "¿Ya tienes cuenta?"
+
+msgid "Analytics"
+msgstr "Analítica"
+
+msgid "Approach"
+msgstr "Enfoque"
+
+msgid "Area"
+msgstr "Área"
+
+msgid "Ask your PI for the lab code."
+msgstr "Pide el código del laboratorio a tu IP."
+
+msgid "Author Name"
+msgstr "Nombre del autor"
+
+msgid "Author Pairs"
+msgstr "Parejas de autores"
+
+msgid "Author Productivity"
+msgstr "Productividad por autor"
+
+msgid "Author name"
+msgstr "Nombre del autor"
+
+msgid "Avg Daily Exports"
+msgstr "Exportaciones diarias de media"
+
+msgid "Avg IF"
+msgstr "FI medio"
+
+msgid "Avg Progress"
+msgstr "Progreso medio"
+
+msgid "Avg citations"
+msgstr "Citas de media"
+
+msgid "Avoid"
+msgstr "Evitar"
+
+msgid "Back to Parameters"
+msgstr "Volver a los parámetros"
+
+msgid "Back to PrionVault"
+msgstr "Volver a PrionVault"
+
+msgid "Back to login"
+msgstr "Volver al inicio de sesión"
+
+msgid "Backup deleted."
+msgstr "Copia borrada."
+
+msgid "Backup not found in Dropbox."
+msgstr "Copia no encontrada en Dropbox."
+
+msgid "Backup not found."
+msgstr "Copia no encontrada."
+
+msgid "Basic Information"
+msgstr "Información básica"
+
+msgid "Basics"
+msgstr "Datos básicos"
+
+msgid "Best for"
+msgstr "Ideal para"
+
+msgid "Bibliography copied!"
+msgstr "¡Bibliografía copiada!"
+
+msgid "Brief description"
+msgstr "Descripción breve"
+
+msgid "Browse"
+msgstr "Explorar"
+
+msgid "Browse and manage references"
+msgstr "Consulta y gestiona referencias"
+
+msgid "Browse by Category"
+msgstr "Explorar por categoría"
+
+msgid "Bulk import"
+msgstr "Importación masiva"
+
+msgid "By Type"
+msgstr "Por tipo"
+
+msgid "By Year"
+msgstr "Por año"
+
+msgid "CSV Import"
+msgstr "Importar CSV"
+
+msgid "Change Password"
+msgstr "Cambiar contraseña"
+
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+msgid "Change your password"
+msgstr "Cambia tu contraseña"
+
+msgid "Check Quality"
+msgstr "Comprobar calidad"
+
+msgid "Chrome Extension"
+msgstr "Extensión de Chrome"
+
+msgid "Citation Manager"
+msgstr "Gestor de citas"
+
+msgid "Citation Style"
+msgstr "Estilo de cita"
+
+msgid "Citation Style Preferences"
+msgstr "Preferencias de estilo de cita"
+
+msgid "Citation and impact analysis"
+msgstr "Análisis de citas e impacto"
+
+msgid "Citations (Scholar)"
+msgstr "Citas (Scholar)"
+
+msgid "Citations (Scopus)"
+msgstr "Citas (Scopus)"
+
+msgid "Citations (WoS)"
+msgstr "Citas (WoS)"
+
+msgid "Citations per Journal"
+msgstr "Citas por revista"
+
+msgid "Cite"
+msgstr "Citar"
+
+msgid "City, Country"
+msgstr "Ciudad, país"
+
+msgid "Clear search"
+msgstr "Borrar búsqueda"
+
+msgid "Click Generate to preview."
+msgstr "Pulsa Generar para ver la vista previa."
+
+msgid "Click or drag & drop BibTeX file here"
+msgstr "Pulsa o arrastra aquí el fichero BibTeX"
+
+msgid "Click refresh to load analytics"
+msgstr "Pulsa actualizar para cargar la analítica"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Close help"
+msgstr "Cerrar la ayuda"
+
+msgid "Close results"
+msgstr "Cerrar resultados"
+
+msgid "Close tutorial"
+msgstr "Cerrar tutorial"
+
+msgid "Collaboration"
+msgstr "Colaboración"
+
+msgid "Collaboration Network"
+msgstr "Red de colaboración"
+
+#, python-format
+msgid "Collaboration Rate (%%)"
+msgstr "Tasa de colaboración (%%)"
+
+msgid "Confirm new password"
+msgstr "Confirma la contraseña nueva"
+
+msgid "Content Emphasis"
+msgstr "Énfasis del contenido"
+
+msgid "Content Type"
+msgstr "Tipo de contenido"
+
+msgid "Continue to Parameters"
+msgstr "Continuar a los parámetros"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Copy failed — please select text manually"
+msgstr "No se pudo copiar: selecciona el texto a mano"
+
+msgid "Copy to Clipboard"
+msgstr "Copiar al portapapeles"
+
+msgid "Corresponding Author"
+msgstr "Autor de correspondencia"
+
+msgid "Corresponding Author Email"
+msgstr "Email del autor de correspondencia"
+
+msgid "Corresponding author email required"
+msgstr "El email del autor de correspondencia es obligatorio"
+
+msgid "Could not join lab."
+msgstr "No se pudo unir al laboratorio."
+
+msgid "Could not load analytics."
+msgstr "No se pudo cargar la analítica."
+
+#, python-format
+msgid "Could not read Excel file: %(e)s"
+msgstr "No se pudo leer el fichero Excel: %(e)s"
+
+msgid "Create"
+msgstr "Crear"
+
+msgid "Create Account"
+msgstr "Crear cuenta"
+
+msgid "Create Backup"
+msgstr "Crear copia"
+
+msgid "Create Lab"
+msgstr "Crear laboratorio"
+
+msgid "Create Manuscript"
+msgstr "Crear manuscrito"
+
+msgid "Create a Lab"
+msgstr "Crear un laboratorio"
+
+msgid "Create a new account"
+msgstr "Crear una cuenta nueva"
+
+msgid "Create a new lab or join an existing one with a lab code."
+msgstr "Crea un laboratorio nuevo o únete a uno existente con su código."
+
+msgid "Create new project"
+msgstr "Crear proyecto nuevo"
+
+msgid "Create your first manuscript to get started."
+msgstr "Crea tu primer manuscrito para empezar."
+
+msgid "Created by"
+msgstr "Creado por"
+
+msgid "Creating manuscript…"
+msgstr "Creando manuscrito…"
+
+msgid "Creating project…"
+msgstr "Creando proyecto…"
+
+msgid "Current Password"
+msgstr "Contraseña actual"
+
+msgid "Current password"
+msgstr "Contraseña actual"
+
+msgid "Current password is incorrect."
+msgstr "La contraseña actual no es correcta."
+
+msgid "D Classification"
+msgstr "Clasificación D"
+
+msgid "D Classification (ANEP)"
+msgstr "Clasificación D (ANEP)"
+
+msgid "DOI"
+msgstr "DOI"
+
+msgid "Dashboard"
+msgstr "Panel"
+
+msgid "Data Management"
+msgstr "Gestión de datos"
+
+msgid "Data Management & Backup"
+msgstr "Gestión de datos y copias"
+
+msgid "Database"
+msgstr "Base de datos"
+
+msgid "Deadline"
+msgstr "Fecha límite"
+
+msgid "Delete this reference?"
+msgstr "¿Borrar esta referencia?"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Discover missing publications via PubMed + CrossRef"
+msgstr "Descubre publicaciones que faltan mediante PubMed y CrossRef"
+
+msgid "Discussion"
+msgstr "Discusión"
+
+msgid "Done"
+msgstr "Hecho"
+
+msgid "Download Template"
+msgstr "Descargar plantilla"
+
+msgid "Download empty Excel template"
+msgstr "Descargar plantilla Excel vacía"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Draft and structure your manuscript"
+msgstr "Redacta y estructura tu manuscrito"
+
+msgid "Drag a file here, or click to choose one"
+msgstr "Arrastra aquí un fichero o pulsa para elegir uno"
+
+msgid "Dropbox not configured."
+msgstr "Dropbox no está configurado."
+
+msgid "Duplicates"
+msgstr "Duplicadas"
+
+msgid "EN→ES biomedical terminology. Every AI summary and chat cites the version below"
+msgstr "Terminología biomédica EN→ES. Todos los resúmenes y chats de IA citan la versión de abajo"
+
+msgid "Edit Lab Details"
+msgstr "Editar datos del laboratorio"
+
+msgid "Edit Manuscript"
+msgstr "Editar manuscrito"
+
+msgid "Edit Profile"
+msgstr "Editar perfil"
+
+msgid "Email already registered."
+msgstr "Ese email ya está registrado."
+
+msgid "English"
+msgstr "Inglés"
+
+msgid "English abstract…"
+msgstr "Resumen en inglés…"
+
+msgid "English term and Spanish recommendation are required"
+msgstr "El término en inglés y la recomendación en español son obligatorios"
+
+msgid "Enhance"
+msgstr "Mejorar"
+
+msgid "Enhance Text"
+msgstr "Mejorar texto"
+
+msgid "Enter a DOI to automatically import publication metadata from CrossRef."
+msgstr "Escribe un DOI para importar automáticamente los metadatos desde CrossRef."
+
+msgid "Enter a PubMed ID (PMID) to import publication metadata from PubMed."
+msgstr "Escribe un identificador de PubMed (PMID) para importar los metadatos desde PubMed."
+
+msgid "Enter a valid email"
+msgstr "Escribe un email válido"
+
+msgid "Enter manuscript title"
+msgstr "Escribe el título del manuscrito"
+
+msgid "Enter project name"
+msgstr "Escribe el nombre del proyecto"
+
+msgid "Enter the manuscript title..."
+msgstr "Escribe el título del manuscrito…"
+
+msgid "Enter your email address. If it is registered, we will send you a link to choose a new password."
+msgstr "Escribe tu email. Si está registrado, te enviaremos un enlace para elegir una contraseña nueva."
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Error creating manuscript"
+msgstr "Error al crear el manuscrito"
+
+msgid "Error creating project"
+msgstr "Error al crear el proyecto"
+
+msgid "Error deleting term:"
+msgstr "Error al borrar el término:"
+
+msgid "Error fetching ORCID data."
+msgstr "Error al consultar los datos de ORCID."
+
+msgid "Error loading analytics."
+msgstr "Error al cargar la analítica."
+
+msgid "Error loading glossary:"
+msgstr "Error al cargar el glosario:"
+
+msgid "Error saving"
+msgstr "Error al guardar"
+
+msgid "Error saving abstract."
+msgstr "Error al guardar el resumen."
+
+msgid "Error saving term:"
+msgstr "Error al guardar el término:"
+
+msgid "Error:"
+msgstr "Error:"
+
+msgid "Excel must contain 'first_name' and 'last_name' columns."
+msgstr "El Excel debe tener las columnas 'first_name' y 'last_name'."
+
+msgid "Existing project"
+msgstr "Proyecto existente"
+
+msgid "Expected columns:"
+msgstr "Columnas esperadas:"
+
+msgid "Export Formats"
+msgstr "Formatos de exportación"
+
+msgid "Export all (.tsv)"
+msgstr "Exportar todo (.tsv)"
+
+msgid "Export from ReadCube Papers"
+msgstr "Exportar desde ReadCube Papers"
+
+msgid "Export template"
+msgstr "Exportar plantilla"
+
+msgid "Export to ManuscriptForge"
+msgstr "Exportar a ManuscriptForge"
+
+msgid "Export to journal formats"
+msgstr "Exportar a formatos de revista"
+
+msgid "Extract all publications from team ORCID profiles"
+msgstr "Extrae todas las publicaciones de los perfiles ORCID del equipo"
+
+msgid "Failed to create lab."
+msgstr "No se pudo crear el laboratorio."
+
+#, python-format
+msgid "Failed to download backup from Dropbox: %(error)s"
+msgstr "No se pudo descargar la copia de Dropbox: %(error)s"
+
+#, python-format
+msgid "Failed to download from Dropbox: %(error)s"
+msgstr "No se pudo descargar de Dropbox: %(error)s"
+
+msgid "Featured Articles"
+msgstr "Artículos destacados"
+
+msgid "Fetching ORCID profile…"
+msgstr "Consultando el perfil ORCID…"
+
+msgid "Figures"
+msgstr "Figuras"
+
+msgid "Find answers, learn features, and master PrionLab Tools"
+msgstr "Encuentra respuestas, aprende las funciones y domina PrionLab Tools"
+
+msgid "Forgot password"
+msgstr "Contraseña olvidada"
+
+msgid "Forgot your password?"
+msgstr "¿Has olvidado tu contraseña?"
+
+msgid "Full Help Center"
+msgstr "Centro de ayuda completo"
+
+msgid "Full Intelligence Dashboard →"
+msgstr "Panel completo de inteligencia →"
+
+msgid "Full Name"
+msgstr "Nombre completo"
+
+msgid "Funding Sources"
+msgstr "Fuentes de financiación"
+
+msgid "Funding source"
+msgstr "Fuente de financiación"
+
+msgid "Gap Identification Style"
+msgstr "Estilo para identificar la laguna"
+
+msgid "Generate Bibliography"
+msgstr "Generar bibliografía"
+
+msgid "Generate Content"
+msgstr "Generar contenido"
+
+msgid "Generate Introduction"
+msgstr "Generar introducción"
+
+msgid "Generate publication-quality introductions with approach-specific content synthesis."
+msgstr "Genera introducciones con calidad de publicación, con una síntesis de contenido según el enfoque."
+
+msgid "Generate sections in ManuscriptForge and Methods Library first, then return here to combine and export."
+msgstr "Genera primero las secciones en ManuscriptForge y en la biblioteca de Métodos, y vuelve aquí para combinarlas y exportarlas."
+
+msgid "Generated Bibliography"
+msgstr "Bibliografía generada"
+
+msgid "Generating analytics…"
+msgstr "Generando analítica…"
+
+msgid "Generation preview will appear here after selecting parameters."
+msgstr "La vista previa aparecerá aquí cuando elijas los parámetros."
+
+msgid "Get Smart Suggestions"
+msgstr "Obtener sugerencias"
+
+msgid "Glossary"
+msgstr "Glosario"
+
+msgid "Grant #"
+msgstr "N.º de ayuda"
+
+msgid "Growth Trend"
+msgstr "Tendencia de crecimiento"
+
+msgid "Guided step-by-step tours to master PrionLab Tools at your own pace"
+msgstr "Visitas guiadas paso a paso para dominar PrionLab Tools a tu ritmo"
+
+msgid "Help Articles"
+msgstr "Artículos de ayuda"
+
+msgid "Help Center"
+msgstr "Centro de ayuda"
+
+msgid "If that address is registered, a reset link is on its way. Check your inbox in a couple of minutes."
+msgstr "Si esa dirección está registrada, el enlace para restablecer la contraseña va de camino. Mira tu correo en un par de minutos."
+
+msgid "Impact & metrics"
+msgstr "Impacto y métricas"
+
+msgid "Impact Analysis"
+msgstr "Análisis de impacto"
+
+msgid "Impact Factor"
+msgstr "Factor de impacto"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Import Excel"
+msgstr "Importar Excel"
+
+msgid "Import ORCID"
+msgstr "Importar ORCID"
+
+msgid "Import References"
+msgstr "Importar referencias"
+
+msgid "Import a BibTeX file to get started."
+msgstr "Importa un fichero BibTeX para empezar."
+
+msgid "Import and discover all lab publications automatically"
+msgstr "Importa y descubre automáticamente todas las publicaciones del laboratorio"
+
+msgid "Import by DOI"
+msgstr "Importar por DOI"
+
+msgid "Import by PMID"
+msgstr "Importar por PMID"
+
+msgid "Import complete"
+msgstr "Importación completada"
+
+#, python-format
+msgid "Import complete: %(c)d created, %(u)d updated, %(s)d skipped."
+msgstr "Importación completada: %(c)d creados, %(u)d actualizados, %(s)d omitidos."
+
+msgid "Import data from lab instruments"
+msgstr "Importa datos de los equipos del laboratorio"
+
+msgid "Import error."
+msgstr "Error de importación."
+
+msgid "Import failed"
+msgstr "La importación ha fallado"
+
+msgid "Import failed."
+msgstr "La importación ha fallado."
+
+msgid "Import from ORCID"
+msgstr "Importar desde ORCID"
+
+msgid "Import from PMID"
+msgstr "Importar desde PMID"
+
+msgid "Import from ReadCube Papers"
+msgstr "Importar desde ReadCube Papers"
+
+msgid "Import members from Excel"
+msgstr "Importar miembros desde Excel"
+
+msgid "Import selected"
+msgstr "Importar seleccionadas"
+
+msgid "Imported"
+msgstr "Importadas"
+
+msgid "Importing…"
+msgstr "Importando…"
+
+msgid "Improve clarity and scientific precision."
+msgstr "Mejora la claridad y la precisión científica."
+
+msgid "Insert and format citations"
+msgstr "Inserta y da formato a las citas"
+
+msgid "Institution"
+msgstr "Institución"
+
+msgid "Institution / organization"
+msgstr "Institución / organización"
+
+msgid "Institution or organization"
+msgstr "Institución u organización"
+
+msgid "Instruction"
+msgstr "Instrucción"
+
+msgid "Integrity Check"
+msgstr "Comprobar integridad"
+
+msgid "Intelligence"
+msgstr "Inteligencia"
+
+msgid "Intelligent writing and analysis"
+msgstr "Escritura y análisis inteligentes"
+
+msgid "Interactive Tutorials"
+msgstr "Tutoriales interactivos"
+
+msgid "Internal notes…"
+msgstr "Notas internas…"
+
+msgid "Introduction"
+msgstr "Introducción"
+
+msgid "Introduction Generator"
+msgstr "Generador de introducciones"
+
+msgid "Introduction Sections"
+msgstr "Secciones de la introducción"
+
+msgid "Invalid backup filename."
+msgstr "Nombre de copia no válido."
+
+msgid "Join Lab"
+msgstr "Unirse"
+
+msgid "Join a Lab"
+msgstr "Unirse a un laboratorio"
+
+#, python-format
+msgid "Joined %(name)s!"
+msgstr "¡Te has unido a %(name)s!"
+
+msgid "Journal quality & citation metrics"
+msgstr "Calidad de la revista y métricas de citas"
+
+msgid "Journal quality data auto-filled from database."
+msgstr "Datos de calidad de la revista rellenados automáticamente desde la base de datos."
+
+msgid "Keywords"
+msgstr "Palabras clave"
+
+msgid "Keywords (comma-sep)"
+msgstr "Palabras clave (separadas por comas)"
+
+msgid "Knowledge Base"
+msgstr "Base de conocimiento"
+
+msgid "Lab Analytics"
+msgstr "Analítica del laboratorio"
+
+msgid "Lab Code"
+msgstr "Código del laboratorio"
+
+msgid "Lab Import"
+msgstr "Importar del laboratorio"
+
+msgid "Lab Integration"
+msgstr "Integración de laboratorio"
+
+msgid "Lab Management"
+msgstr "Gestión del laboratorio"
+
+msgid "Lab Members"
+msgstr "Miembros del laboratorio"
+
+msgid "Lab Name"
+msgstr "Nombre del laboratorio"
+
+msgid "Lab Publication Integration"
+msgstr "Integración de publicaciones del laboratorio"
+
+#, python-format
+msgid "Lab created! Your lab code is: %(code)s"
+msgstr "¡Laboratorio creado! El código es: %(code)s"
+
+msgid "Lab name is required."
+msgstr "El nombre del laboratorio es obligatorio."
+
+msgid "Lab not found."
+msgstr "Laboratorio no encontrado."
+
+msgid "Lab updated."
+msgstr "Laboratorio actualizado."
+
+msgid "Last 30 days"
+msgstr "Últimos 30 días"
+
+msgid "Last 90 days"
+msgstr "Últimos 90 días"
+
+msgid "Last updated"
+msgstr "Última actualización"
+
+msgid "Last year"
+msgstr "Último año"
+
+msgid "Leave Lab"
+msgstr "Salir del laboratorio"
+
+msgid "Leave this lab?"
+msgstr "¿Salir de este laboratorio?"
+
+msgid "Let us give you a quick tour of the main features"
+msgstr "Te enseñamos en un momento las funciones principales"
+
+msgid "Library"
+msgstr "Biblioteca"
+
+msgid "Literature Synthesis"
+msgstr "Síntesis de la literatura"
+
+msgid "Loading publications..."
+msgstr "Cargando publicaciones…"
+
+msgid "Loading..."
+msgstr "Cargando…"
+
+msgid "Local Backups"
+msgstr "Copias locales"
+
+msgid "Location"
+msgstr "Ubicación"
+
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+msgid "Manage research publications and projects"
+msgstr "Gestiona publicaciones y proyectos de investigación"
+
+msgid "Manual Entry"
+msgstr "Entrada manual"
+
+msgid "Manual import using our neurodegeneration template"
+msgstr "Importación manual con nuestra plantilla de neurodegeneración"
+
+msgid "Manuscript"
+msgstr "Manuscrito"
+
+msgid "Manuscript Dashboard"
+msgstr "Panel de manuscritos"
+
+msgid "Manuscript Type"
+msgstr "Tipo de manuscrito"
+
+msgid "Manuscript and workflow metrics"
+msgstr "Métricas de manuscritos y flujo de trabajo"
+
+msgid "Manuscripts & references"
+msgstr "Manuscritos y referencias"
+
+msgid "Member since"
+msgstr "Miembro desde"
+
+msgid "Methodology Emphasis"
+msgstr "Énfasis metodológico"
+
+msgid "Methods"
+msgstr "Métodos"
+
+msgid "Min Relevance"
+msgstr "Relevancia mínima"
+
+msgid "Minimum 8 characters. Cannot be \"12345678\" or another common shape."
+msgstr "Mínimo 8 caracteres. No puede ser «12345678» ni otra combinación habitual."
+
+msgid "Most Cited Publications"
+msgstr "Publicaciones más citadas"
+
+msgid "Most Frequent Author Pairs"
+msgstr "Parejas de autores más frecuentes"
+
+msgid "My Lab"
+msgstr "Mi laboratorio"
+
+msgid "My Profile"
+msgstr "Mi perfil"
+
+msgid "Name required"
+msgstr "El nombre es obligatorio"
+
+msgid "Navigation menu"
+msgstr "Menú de navegación"
+
+msgid "Network"
+msgstr "Red"
+
+msgid "New Manuscript"
+msgstr "Nuevo manuscrito"
+
+msgid "New Password"
+msgstr "Contraseña nueva"
+
+msgid "New Project"
+msgstr "Nuevo proyecto"
+
+msgid "New Status"
+msgstr "Nuevo estado"
+
+msgid "New password"
+msgstr "Contraseña nueva"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "No CSV backups found in Dropbox."
+msgstr "No hay copias CSV en Dropbox."
+
+msgid "No data rows found in file."
+msgstr "El fichero no tiene filas de datos."
+
+msgid "No file uploaded."
+msgstr "No se ha subido ningún fichero."
+
+msgid "No manuscripts yet"
+msgstr "Todavía no hay manuscritos"
+
+msgid "No members yet."
+msgstr "Todavía no hay miembros."
+
+msgid "No project"
+msgstr "Sin proyecto"
+
+msgid "No recent activity"
+msgstr "Sin actividad reciente"
+
+msgid "No recent introductions."
+msgstr "No hay introducciones recientes."
+
+msgid "No references yet"
+msgstr "Todavía no hay referencias"
+
+msgid "No results found for"
+msgstr "No hay resultados para"
+
+msgid "No terms found"
+msgstr "No se han encontrado términos"
+
+msgid "No upcoming deadlines"
+msgstr "No hay fechas límite próximas"
+
+msgid "Not found"
+msgstr "No encontrado"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Notes on status change"
+msgstr "Notas sobre el cambio de estado"
+
+msgid "ORCID Bulk Import"
+msgstr "Importación masiva por ORCID"
+
+msgid "ORCID Work ID"
+msgstr "ID de la obra en ORCID"
+
+msgid "ORCID iD"
+msgstr "ORCID iD"
+
+msgid "Objective Presentation"
+msgstr "Presentación de los objetivos"
+
+msgid "Only the lab PI can edit lab details."
+msgstr "Solo el IP del laboratorio puede editar sus datos."
+
+msgid "Open Access"
+msgstr "Acceso abierto"
+
+msgid "Open full Help Center"
+msgstr "Abrir el centro de ayuda completo"
+
+msgid "Open menu"
+msgstr "Abrir menú"
+
+msgid "Optimize Storage"
+msgstr "Optimizar almacenamiento"
+
+msgid "Optional notes"
+msgstr "Notas opcionales"
+
+msgid "Optional notes…"
+msgstr "Notas opcionales…"
+
+msgid "Overdue"
+msgstr "Fuera de plazo"
+
+msgid "PI, Postdoc, PhD student…"
+msgstr "IP, postdoc, doctorando…"
+
+msgid "PI, Postdoc, PhD…"
+msgstr "IP, postdoc, doctorando…"
+
+msgid "PMID"
+msgstr "PMID"
+
+msgid "Paper Title"
+msgstr "Título del artículo"
+
+msgid "Parameters"
+msgstr "Parámetros"
+
+msgid "Parse warnings"
+msgstr "Avisos del análisis"
+
+msgid "Parsed"
+msgstr "Analizadas"
+
+#, python-format
+msgid "Password must be at least %(n)d characters."
+msgstr "La contraseña debe tener al menos %(n)d caracteres."
+
+msgid "Password updated. Welcome aboard."
+msgstr "Contraseña actualizada. Te damos la bienvenida."
+
+msgid "Password updated. You can log in now."
+msgstr "Contraseña actualizada. Ya puedes iniciar sesión."
+
+msgid "Paste a paragraph or section for quality assessment…"
+msgstr "Pega un párrafo o una sección para evaluar su calidad…"
+
+msgid "Paste notes, bullet points, or a rough draft…"
+msgstr "Pega notas, puntos sueltos o un borrador…"
+
+msgid "Paste your draft text here…"
+msgstr "Pega aquí tu borrador…"
+
+msgid "Pick a new password"
+msgstr "Elige una contraseña nueva"
+
+msgid "Please enter a lab code."
+msgstr "Escribe un código de laboratorio."
+
+msgid "Please select at least one export format."
+msgstr "Selecciona al menos un formato de exportación."
+
+msgid "Please select at least one generated section."
+msgstr "Selecciona al menos una sección generada."
+
+msgid "Please upload an .xlsx file."
+msgstr "Sube un fichero .xlsx."
+
+msgid "Population / Model Scope"
+msgstr "Población / alcance del modelo"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Primary Research Focus"
+msgstr "Foco principal de la investigación"
+
+msgid "Principal Investigator"
+msgstr "Investigador principal"
+
+msgid "Priority"
+msgstr "Prioridad"
+
+msgid "Processing BibTeX…"
+msgstr "Procesando BibTeX…"
+
+msgid "Processing…"
+msgstr "Procesando…"
+
+msgid "Professional Profile"
+msgstr "Perfil profesional"
+
+msgid "Profile"
+msgstr "Perfil"
+
+msgid "Profile updated successfully."
+msgstr "Perfil actualizado correctamente."
+
+msgid "Project"
+msgstr "Proyecto"
+
+msgid "Project Name"
+msgstr "Nombre del proyecto"
+
+msgid "Project name"
+msgstr "Nombre del proyecto"
+
+msgid "Publication Analytics"
+msgstr "Analítica de publicaciones"
+
+msgid "Publication Trends"
+msgstr "Tendencias de publicación"
+
+msgid "Publication Types"
+msgstr "Tipos de publicación"
+
+msgid "Publications (JSON array or paste titles)"
+msgstr "Publicaciones (lista JSON o pega los títulos)"
+
+msgid "Publications Library"
+msgstr "Biblioteca de publicaciones"
+
+msgid "Publications by Year"
+msgstr "Publicaciones por año"
+
+msgid "Pull from Dropbox"
+msgstr "Descargar de Dropbox"
+
+msgid "Push to Dropbox"
+msgstr "Subir a Dropbox"
+
+msgid "Quality Check"
+msgstr "Comprobación de calidad"
+
+msgid "Quick Tips"
+msgstr "Consejos rápidos"
+
+msgid "Reading file…"
+msgstr "Leyendo fichero…"
+
+msgid "Recent Introductions"
+msgstr "Introducciones recientes"
+
+msgid "Reference Library"
+msgstr "Biblioteca de referencias"
+
+msgid "Reference Manager"
+msgstr "Gestor de referencias"
+
+msgid "References"
+msgstr "Referencias"
+
+msgid "Refresh Suggestions"
+msgstr "Actualizar sugerencias"
+
+msgid "Regenerate"
+msgstr "Volver a generar"
+
+msgid "Register"
+msgstr "Registrarse"
+
+msgid "Replaces the whole glossary with the file's contents. Saved as a new version — nothing is lost."
+msgstr "Sustituye todo el glosario por el contenido del fichero. Se guarda como una versión nueva: no se pierde nada."
+
+msgid "Request a fresh reset link"
+msgstr "Pedir un enlace nuevo"
+
+msgid "Research Analytics"
+msgstr "Analítica de investigación"
+
+msgid "Research Area"
+msgstr "Área de investigación"
+
+msgid "Research Areas"
+msgstr "Áreas de investigación"
+
+msgid "Research Focus"
+msgstr "Foco de la investigación"
+
+msgid "Research Hub"
+msgstr "Investigación"
+
+msgid "Research area required"
+msgstr "El área de investigación es obligatoria"
+
+msgid "Reset your password"
+msgstr "Restablece tu contraseña"
+
+#, python-format
+msgid "Restore failed: %(error)s"
+msgstr "La restauración ha fallado: %(error)s"
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "Results"
+msgstr "Resultados"
+
+msgid "SJR Score"
+msgstr "Índice SJR"
+
+msgid "Save Abstract"
+msgstr "Guardar resumen"
+
+msgid "Save Changes"
+msgstr "Guardar cambios"
+
+msgid "Save Status"
+msgstr "Guardar estado"
+
+msgid "Save and sign in"
+msgstr "Guardar y entrar"
+
+msgid "Save term"
+msgstr "Guardar término"
+
+msgid "Scopus Quartile"
+msgstr "Cuartil Scopus"
+
+msgid "Search Queries"
+msgstr "Consultas de búsqueda"
+
+msgid "Search help"
+msgstr "Buscar en la ayuda"
+
+msgid "Search help articles, tutorials, features…"
+msgstr "Buscar artículos de ayuda, tutoriales, funciones…"
+
+msgid "Search help articles…"
+msgstr "Buscar artículos de ayuda…"
+
+msgid "Search manuscripts…"
+msgstr "Buscar manuscritos…"
+
+msgid "Search publications by title, abstract, keywords..."
+msgstr "Buscar publicaciones por título, resumen, palabras clave…"
+
+msgid "Search results for"
+msgstr "Resultados de la búsqueda de"
+
+msgid "Search term, translation or note…"
+msgstr "Buscar término, traducción o nota…"
+
+msgid "Search…"
+msgstr "Buscar…"
+
+msgid "Sections Breakdown"
+msgstr "Desglose por secciones"
+
+msgid "Select CSV File"
+msgstr "Seleccionar fichero CSV"
+
+msgid "Select a project or choose another option"
+msgstr "Selecciona un proyecto o elige otra opción"
+
+msgid "Select at least one reference"
+msgstr "Selecciona al menos una referencia"
+
+msgid "Select references → Export → BibTeX (.bib)"
+msgstr "Selecciona referencias → Export → BibTeX (.bib)"
+
+msgid "Selected"
+msgstr "Seleccionadas"
+
+msgid "Selected references only"
+msgstr "Solo las referencias seleccionadas"
+
+msgid "Semicolon-separated"
+msgstr "Separadas por punto y coma"
+
+msgid "Send reset link"
+msgstr "Enviar enlace"
+
+msgid "Short professional bio"
+msgstr "Biografía profesional breve"
+
+msgid "Skip"
+msgstr "Saltar"
+
+msgid "Skip for now"
+msgstr "Ahora no"
+
+msgid "Smart research help"
+msgstr "Ayuda inteligente para investigar"
+
+msgid "Source Material (optional)"
+msgstr "Material de partida (opcional)"
+
+msgid "Spanish (recommended)"
+msgstr "Español (recomendado)"
+
+msgid "Spanish (recommended) is required"
+msgstr "El español (recomendado) es obligatorio"
+
+msgid "Start AI Discovery"
+msgstr "Iniciar descubrimiento con IA"
+
+msgid "Start Learning"
+msgstr "Empezar a aprender"
+
+msgid "Start ORCID Import"
+msgstr "Iniciar importación ORCID"
+
+msgid "Start Tutorial"
+msgstr "Empezar tutorial"
+
+msgid "Start guided tour"
+msgstr "Empezar la visita guiada"
+
+msgid "Step"
+msgstr "Paso"
+
+msgid "Step 1: Select Introduction Approach"
+msgstr "Paso 1: elige el enfoque de la introducción"
+
+msgid "Step 2: Configure Parameters"
+msgstr "Paso 2: configura los parámetros"
+
+msgid "Step 3: Generated Introduction"
+msgstr "Paso 3: introducción generada"
+
+msgid "Storage status, backup controls, Dropbox sync and integrity checks"
+msgstr "Estado del almacenamiento, copias, sincronización con Dropbox y comprobaciones de integridad"
+
+msgid "Study Design"
+msgstr "Diseño del estudio"
+
+msgid "Submitted"
+msgstr "Enviado"
+
+msgid "Successfully imported"
+msgstr "Importados correctamente"
+
+msgid "Suggested Actions"
+msgstr "Acciones sugeridas"
+
+msgid "Suggestions"
+msgstr "Sugerencias"
+
+msgid "Synthesise"
+msgstr "Sintetizar"
+
+msgid "Synthesise publications from your research database into a coherent narrative."
+msgstr "Sintetiza publicaciones de tu base de datos de investigación en un relato coherente."
+
+msgid "T Classification"
+msgstr "Clasificación T"
+
+msgid "Tags"
+msgstr "Etiquetas"
+
+msgid "Term"
+msgstr "Término"
+
+msgid "Text to Assess"
+msgstr "Texto a evaluar"
+
+msgid "Text to Enhance"
+msgstr "Texto a mejorar"
+
+msgid "That email address is already used by another account."
+msgstr "Ese email ya lo usa otra cuenta."
+
+msgid "The lab PI cannot leave. Transfer PI role first."
+msgstr "El IP no puede salir del laboratorio. Transfiere primero el rol de IP."
+
+msgid "The lab library of prion literature."
+msgstr "La biblioteca del laboratorio sobre priones."
+
+msgid "The last three are optional."
+msgstr "Las tres últimas son opcionales."
+
+msgid "The new password and its confirmation don't match."
+msgstr "La contraseña nueva y su confirmación no coinciden."
+
+msgid "This Page"
+msgstr "Esta página"
+
+msgid "This password is too common. Pick something else."
+msgstr "Esta contraseña es demasiado habitual. Elige otra."
+
+msgid "This reset link has expired. Request a new one."
+msgstr "Este enlace ha caducado. Pide uno nuevo."
+
+msgid "This reset link is invalid or has already been used."
+msgstr "Este enlace no es válido o ya se ha usado."
+
+msgid "Title required"
+msgstr "El título es obligatorio"
+
+msgid "Tools"
+msgstr "Herramientas"
+
+msgid "Top Citation Style"
+msgstr "Estilo de cita más usado"
+
+msgid "Top IF"
+msgstr "FI máximo"
+
+msgid "Top Journals"
+msgstr "Revistas principales"
+
+msgid "Topic / Focus"
+msgstr "Tema / foco"
+
+msgid "Topic / Keywords"
+msgstr "Tema / palabras clave"
+
+msgid "Total Citations"
+msgstr "Citas totales"
+
+msgid "Total Exports"
+msgstr "Exportaciones totales"
+
+msgid "Translation"
+msgstr "Traducción"
+
+msgid "Try different keywords or browse by category below."
+msgstr "Prueba con otras palabras o explora por categoría más abajo."
+
+msgid "Tutorials"
+msgstr "Tutoriales"
+
+#, python-format
+msgid "Unexpected error: %(error)s"
+msgstr "Error inesperado: %(error)s"
+
+msgid "Unique Authors"
+msgstr "Autores únicos"
+
+msgid "Unsupported file format"
+msgstr "Formato de fichero no admitido"
+
+msgid "Upcoming Deadlines"
+msgstr "Próximas fechas límite"
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Update Status"
+msgstr "Actualizar estado"
+
+msgid "Update password"
+msgstr "Actualizar contraseña"
+
+msgid "Updating…"
+msgstr "Actualizando…"
+
+msgid "Upload .bib file"
+msgstr "Subir fichero .bib"
+
+msgid "Upload an Excel file using the template format. Rows whose"
+msgstr "Sube un fichero Excel con el formato de la plantilla. Las filas cuyo"
+
+msgid "Uploading"
+msgstr "Subiendo"
+
+msgid "Uploading…"
+msgstr "Subiendo…"
+
+msgid "Usage Statistics"
+msgstr "Estadísticas de uso"
+
+msgid "Username already taken."
+msgstr "Ese nombre de usuario ya existe."
+
+msgid "Username may only contain letters, digits, dots, hyphens and underscores."
+msgstr "El nombre de usuario solo puede tener letras, números, puntos, guiones y guiones bajos."
+
+msgid "Username must be at least 3 characters."
+msgstr "El nombre de usuario debe tener al menos 3 caracteres."
+
+msgid "Username or email"
+msgstr "Usuario o email"
+
+msgid "Username, full name and password are required."
+msgstr "El usuario, el nombre completo y la contraseña son obligatorios."
+
+msgid "VACUUM ANALYZE completed."
+msgstr "VACUUM ANALYZE completado."
+
+msgid "VACUUM ANALYZE failed or DB not configured."
+msgstr "VACUUM ANALYZE ha fallado o la base de datos no está configurada."
+
+msgid "Validate"
+msgstr "Validar"
+
+msgid "Website"
+msgstr "Sitio web"
+
+msgid "Welcome to PrionLab Tools!"
+msgstr "¡Te damos la bienvenida a PrionLab Tools!"
+
+msgid "Welcome — pick a new password"
+msgstr "Bienvenida: elige una contraseña nueva"
+
+msgid "With citations"
+msgstr "Con citas"
+
+msgid "WoS Quartile"
+msgstr "Cuartil WoS"
+
+msgid "Words"
+msgstr "Palabras"
+
+msgid "Working…"
+msgstr "Trabajando…"
+
+msgid "Writing"
+msgstr "Escritura"
+
+msgid "Years Back"
+msgstr "Años hacia atrás"
+
+msgid "You are not in a lab yet"
+msgstr "Todavía no estás en ningún laboratorio"
+
+msgid "You are not in a lab."
+msgstr "No estás en ningún laboratorio."
+
+msgid "You cannot deactivate your own account."
+msgstr "No puedes desactivar tu propia cuenta."
+
+msgid "You have left the lab."
+msgstr "Has salido del laboratorio."
+
+msgid "Your account was created with a shared starter password. Choose a private one of your own to continue."
+msgstr "Tu cuenta se creó con una contraseña inicial compartida. Elige una propia para continuar."
+
+msgid "articles"
+msgstr "artículos"
+
+msgid "e.g. Prion Diseases Research Lab"
+msgstr "p. ej. Laboratorio de investigación en enfermedades priónicas"
+
+msgid "e.g. Prion propagation in murine models"
+msgstr "p. ej. Propagación de priones en modelos murinos"
+
+msgid "e.g. prion protein misfolding, PrPC to PrPSc conversion"
+msgstr "p. ej. plegamiento anómalo de la proteína priónica, conversión de PrPC a PrPSc"
+
+msgid "e.g. tau aggregation mechanisms"
+msgstr "p. ej. mecanismos de agregación de tau"
+
+msgid "errors"
+msgstr "errores"
+
+msgid "leave blank to keep current"
+msgstr "déjalo en blanco para mantener la actual"
+
+msgid "match an existing member will overwrite that member's data. New names will create new members."
+msgstr "coincida con un miembro existente sobrescribirán sus datos. Los nombres nuevos crearán miembros nuevos."
+
+msgid "min 6 chars"
+msgstr "mín. 8 caracteres"
+
+msgid "of"
+msgstr "de"
+
+msgid "optional"
+msgstr "opcional"
+
+msgid "prion, neurodegeneration, … (comma-separated)"
+msgstr "prion, neurodegeneración, … (separadas por comas)"
+
+msgid "prion-disease, collaboration, … (comma-separated)"
+msgstr "enfermedad-prionica, colaboración, … (separadas por comas)"
+
+msgid "select"
+msgstr "seleccionar"
+
+msgid "select project"
+msgstr "seleccionar proyecto"
+
+msgid "shared across PrionVault, PrionLab and PrionPacks"
+msgstr "compartido entre PrionVault, PrionLab y PrionPacks"
+
+msgid "skipped"
+msgstr "omitidas"
+
+msgid "terms"
+msgstr "términos"
+
+msgid "terms — now version"
+msgstr "términos — ahora versión"
+
+msgid "terms…"
+msgstr "términos…"
+
+msgid "two fields and done"
+msgstr "dos campos y listo"
+
+msgid "version"
+msgstr "versión"
+
+msgid "with"
+msgstr "con"
+
+msgid "words"
+msgstr "palabras"
+
+msgid "work(s) found"
+msgstr "obra(s) encontrada(s)"
+
+#, python-format
+msgid "⏳ Restoring from %(backup)s... This may take a few minutes."
+msgstr "⏳ Restaurando desde %(backup)s… Puede tardar unos minutos."
+
+#, python-format
+msgid "✅ <b>RESTORE SUCCESS!</b><br>Restored from %(backup)s<br>%(tables)d tables, %(rows)d rows<br>Refresh the page to see the recovered data."
+msgstr "✅ <b>¡RESTAURACIÓN CORRECTA!</b><br>Restaurado desde %(backup)s<br>%(tables)d tablas, %(rows)d filas<br>Recarga la página para ver los datos recuperados."
+
+#, python-format
+msgid "✅ Database restored from %(backup)s%(detail)s. Data before this backup is lost."
+msgstr "✅ Base de datos restaurada desde %(backup)s%(detail)s. Los datos posteriores a esa copia se han perdido."
+
+#, python-format
+msgid "❌ Restore failed: %(error)s"
+msgstr "❌ La restauración ha fallado: %(error)s"
 
 #~ msgid "Unauthorized. Admin access required."
 #~ msgstr "Acceso no autorizado. Se requiere rol de administrador."

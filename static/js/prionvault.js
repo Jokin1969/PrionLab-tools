@@ -1499,7 +1499,7 @@
     if (!data.chunks.length) {
       list.innerHTML = `<div style="text-align:center;color:#9ca3af;padding:24px 12px;font-size:13px;">
         Este artículo no tiene chunks. Probablemente no se ha pasado por el indexador todavía
-        (sidebar → <strong>Index for AI search</strong>).
+        (sidebar → <strong>Indexar para búsqueda con IA</strong>).
       </div>`;
       return;
     }
@@ -2532,9 +2532,9 @@
       }
       if (mySeq !== _loadSeq) return;
       document.getElementById('pv-result-count').textContent =
-        r.total + ' result' + (r.total === 1 ? '' : 's');
+        r.total + ' resultado' + (r.total === 1 ? '' : 's');
       document.getElementById('pv-result-page').textContent =
-        'page ' + r.page + ' / ' + Math.max(1, Math.ceil(r.total / r.size));
+        'página ' + r.page + ' / ' + Math.max(1, Math.ceil(r.total / r.size));
 
       if (r.items.length === 0 && r.total > 0 && state.page > 1) {
         // Past the last page (filter narrowed while on a later page):
@@ -2548,7 +2548,7 @@
         if (tbody) tbody.innerHTML = '';
         _listIds = [];
         state.lastTotal = 0;
-        showEmpty('No articles match these filters.');
+        showEmpty('Ningún artículo cumple estos filtros.');
         if (r.did_you_mean) {
           // "¿Quisiste decir…?" — one click re-runs the search corrected.
           const empty = document.getElementById('pv-results-empty');
@@ -5318,7 +5318,7 @@
         <div style="font-size:12.5px;color:#9ca3af;font-style:italic;
                     background:#f9fafb;border-radius:8px;padding:10px 12px;">
           Aún no hay vecinos disponibles. Asegúrate de que este artículo y otros
-          de la biblioteca están indexados (Tools → Index for AI search).
+          de la biblioteca están indexados (Herramientas → Indexar para búsqueda con IA).
         </div>`;
       return;
     }
@@ -22861,7 +22861,7 @@
       section('🔍 Verificación PDF ↔ metadatos', [
         row(2, [card('✗ Mismatches',  d.verify_mismatch, true, {pdf_verify_status:'mismatch'}, 'bad'),
                 card('⚠ Sospechosos', d.verify_suspect,  true, {pdf_verify_status:'suspect'},  'warn')]),
-        row(2, [card('✓ Match OK',                d.verify_ok,      true, {pdf_verify_status:'ok_any'},     'good'),
+        row(2, [card('✓ Coincide',                d.verify_ok,      true, {pdf_verify_status:'ok_any'},     'good'),
                 card('Sin verificar (con PDF)',    d.verify_pending, true, {pdf_verify_status:'unverified'}, '')]),
       ].join(''));
 
@@ -25075,7 +25075,7 @@
           <ul>
             <li><strong>📧 Email sin ser admin:</strong> el buzón <strong>prionvault_lab@joaquincastilla.com</strong> permite a cualquier usuario mandar un email con el PDF adjunto y que PrionVault lo procese igual que si se subiera desde la app — comprobación de duplicados, extracción de metadatos, resumen IA incluido. Solo funciona escribiendo desde <strong>el email con el que inicias sesión</strong> en la aplicación; cualquier otra dirección se ignora. Al terminar llega la respuesta con el resultado, con el administrador en copia oculta. Truco: si el <strong>Asunto</strong> incluye "JC" o "Journal Club", el artículo se marca automáticamente como candidato a Journal Club al terminar de procesarse.</li>
             <li><strong>🧩 Extensión del navegador:</strong> disponible para cualquier usuario, admin o no. Al añadir un artículo con PDF desde la extensión, pasa por el mismo procesamiento completo (extracción, metadatos, resumen IA) que un email a prionvault@ o prionvault_lab@; si quien la usa no es admin, el administrador recibe un aviso por email cuando termina, sin identificar a quién lo añadió. El administrador puede ver ambas claves de la extensión (admin y usuarios), descargar el <code>.zip</code> de instalación y enviarle a cualquier usuario un email con las instrucciones, su clave y la extensión adjunta, todo desde <strong>Panel de administración → System</strong>. Ese email lleva ahora una <strong>clave personal</strong> para cada persona. Cada usuario puede generar una nueva o revocarla en <strong>Mi perfil → Extensión de PrionVault</strong>; actúa con sus propios permisos, deja de funcionar al generar otra o si se desactiva al usuario, y así una clave filtrada se puede anular sin afectar a nadie más. Las claves compartidas antiguas siguen funcionando mientras se hace el cambio.</li>
-            <li><strong>📥 Importar BibTeX (.bib):</strong> en <em>Entrada de artículos</em>. Sube un archivo <code>.bib</code> (Zotero, EndNote, Google Scholar, o exportado del propio PrionVault) y cada entrada se compara con la biblioteca por DOI, luego PMID y por último título — las que ya están permiten añadir tag/colección en lote; las que no se encuentran abren el flujo habitual de "Add by DOI / PMID" con navegación Anterior/Siguiente.</li>
+            <li><strong>📥 Importar BibTeX (.bib):</strong> en <em>Entrada de artículos</em>. Sube un archivo <code>.bib</code> (Zotero, EndNote, Google Scholar, o exportado del propio PrionVault) y cada entrada se compara con la biblioteca por DOI, luego PMID y por último título — las que ya están permiten añadir tag/colección en lote; las que no se encuentran abren el flujo habitual de «Añadir por DOI / PMID» con navegación Anterior/Siguiente.</li>
             <li><strong>🔁 Trabajos de importación atascados:</strong> si un PDF se queda en «subiendo» o «extrayendo» porque el servidor se reinició a mitad, vuelve solo a la cola a las 2 horas (y se marca como fallido tras 3 intentos, avisando a quien lo envió por email). El botón <em>Reintentar</em> los acepta pasados 30 minutos. Un PDF ya no puede sobrescribir los datos de otro artículo: si coincide con uno existente, solo rellena lo que le falte.</li>
             <li><strong>🔗 Cribar lista de referencias:</strong> además de bibliografías clásicas ("1. Autor..."), reconoce listados exportados de un chatbot o de un panel de "Fuentes", con marcadores <code>[1] [3] [8] ...</code> al principio de línea seguidos del enlace, extrae el PMID directamente de un enlace <code>pubmed.ncbi.nlm.nih.gov/&lt;pmid&gt;/</code>, y corta correctamente el DOI cuando viene incrustado en la URL de una revista. Además del botón "Importar todos los que faltan", puedes marcar con casilla los artículos concretos que no están en PrionVault y pulsar <strong>"📋 Copiar DOIs seleccionados"</strong> para copiarlos uno por línea sin importarlos de golpe (los artículos sin DOI se omiten de la copia).</li>
           </ul>

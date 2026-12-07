@@ -1606,7 +1606,7 @@
       section('🔍 Verificación PDF ↔ metadatos', [
         row(2, [card('✗ Mismatches',  d.verify_mismatch, true, {pdf_verify_status:'mismatch'}, 'bad'),
                 card('⚠ Sospechosos', d.verify_suspect,  true, {pdf_verify_status:'suspect'},  'warn')]),
-        row(2, [card('✓ Match OK',                d.verify_ok,      true, {pdf_verify_status:'ok_any'},     'good'),
+        row(2, [card('✓ Coincide',                d.verify_ok,      true, {pdf_verify_status:'ok_any'},     'good'),
                 card('Sin verificar (con PDF)',    d.verify_pending, true, {pdf_verify_status:'unverified'}, '')]),
       ].join(''));
 

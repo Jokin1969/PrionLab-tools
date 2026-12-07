@@ -366,7 +366,7 @@
 
       <p class="pv-admin-only pv-sidebar-heading"
          style="padding:14px 10px 4px;font-size:9.5px;font-weight:700;color:rgba(255,255,255,0.32);
-                letter-spacing:0.1em;text-transform:uppercase;margin:0;">Tools</p>
+                letter-spacing:0.1em;text-transform:uppercase;margin:0;">Herramientas</p>
 
       <!-- ── "Entrada de artículos" collapsible group ────────────────
            Wraps the five buttons that bring new papers into the
@@ -386,14 +386,14 @@
                     border-left:2px solid rgba(255,255,255,0.08);margin-left:6px;
                     margin-top:2px;margin-bottom:4px;">
           <button class="pv-nav-btn pv-admin-only" id="btn-add-by-doi">
-            <span>Add by DOI / PMID</span>
+            <span>Añadir por DOI / PMID</span>
           </button>
           <button class="pv-nav-btn pv-admin-only" id="btn-import-bibtex"
                   title="Sube un .bib y compáralo con tu biblioteca: qué tienes, qué falta, y añade lo que tienes a tags/colecciones de golpe.">
             <span>Importar BibTeX (.bib)</span>
           </button>
           <button class="pv-nav-btn pv-admin-only" id="btn-import-pdfs">
-            <span>Import PDFs</span>
+            <span>Importar PDFs</span>
           </button>
           <button class="pv-nav-btn pv-admin-only" id="btn-scan-folder"
                   title="Lee PDFs de /PrionLab tools/PDFs en Dropbox. Los que se importen bien (o ya estén en la biblioteca) se borran; los que fallen permanecen.">
@@ -719,10 +719,10 @@
           Ordenar
           <select id="filter-sort" class="pv-filter-input" style="height:38px;">
             <option value="relevance">Relevancia (al buscar)</option>
-            <option value="added_desc">Recently added</option>
-            <option value="added_asc">Oldest added</option>
-            <option value="year_desc">Year (newest)</option>
-            <option value="year_asc">Year (oldest)</option>
+            <option value="added_desc">Añadidos recientemente</option>
+            <option value="added_asc">Añadidos hace más tiempo</option>
+            <option value="year_desc">Año (más recientes)</option>
+            <option value="year_asc">Año (más antiguos)</option>
             <option value="title_asc">Title A → Z</option>
             <option value="authors_asc">Autor A → Z</option>
             <option value="authors_desc">Autor Z → A</option>
@@ -821,7 +821,7 @@
                 font-size:12px;color:#9ca3af;">
       <span id="pv-result-count">—</span>
       <span>·</span>
-      <span id="pv-result-page">page 1</span>
+      <span id="pv-result-page">página 1</span>
       <span id="pv-isolation-indicator" style="display:none;margin-left:8px;padding:3px 8px;
             border-radius:4px;background:#fef3c7;color:#92400e;font-size:11px;font-weight:600;">
         <span class="pv-isolation-label">📍 Aislado a 1 artículo</span>
@@ -2779,7 +2779,7 @@
   <div class="pv-modal-inner" style="max-width:540px;">
     <button class="pv-modal-close" id="pv-import-close" aria-label="Close">×</button>
     <h2 style="margin:0 0 6px;font-size:17px;font-weight:700;color:#111827;">
-      <i class="fas fa-upload" style="color:#0F3460;margin-right:8px;"></i>Import PDFs
+      <i class="fas fa-upload" style="color:#0F3460;margin-right:8px;"></i>Importar PDFs
     </h2>
     <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:16px;">
       Drop a folder or several PDFs. Each one is queued, the text is extracted, the DOI
@@ -3150,7 +3150,7 @@
   <div class="pv-modal-inner" style="max-width:620px;">
     <button class="pv-modal-close" id="pv-add-close" aria-label="Close">×</button>
     <h2 style="margin:0 0 6px;font-size:17px;font-weight:700;color:#111827;">
-      <i class="fas fa-plus" style="color:#0F3460;margin-right:8px;"></i>Add article by DOI or PMID
+      <i class="fas fa-plus" style="color:#0F3460;margin-right:8px;"></i>Añadir artículo por DOI o PMID
     </h2>
     <p style="color:#6b7280;font-size:13px;margin-bottom:14px;">
       Pega un DOI (empieza por <code>10.</code>) o un PMID (solo dígitos) y
@@ -3250,7 +3250,7 @@
         </button>
         <button id="pv-add-save"
                 style="padding:8px 16px;border-radius:8px;border:none;background:#0F3460;color:white;font-size:13px;font-weight:600;cursor:pointer;">
-          Save article
+          Guardar artículo
         </button>
       </div>
     </div>
@@ -3263,7 +3263,7 @@
   <div class="pv-modal-inner" style="max-width:680px;">
     <button class="pv-modal-close" id="pv-batch-close" aria-label="Close">×</button>
     <h2 style="margin:0 0 6px;font-size:17px;font-weight:700;color:#111827;">
-      <i class="fas fa-layer-group" style="color:#0F3460;margin-right:8px;"></i>Batch import by DOI / PMID
+      <i class="fas fa-layer-group" style="color:#0F3460;margin-right:8px;"></i>Importación por lotes por DOI / PMID
     </h2>
     <p style="color:#6b7280;font-size:13px;margin-bottom:12px;">
       Pega una lista de DOIs o PMIDs (mezclados); uno por línea o separados por coma, punto y coma o tabulador.
@@ -3415,7 +3415,7 @@
   <div class="pv-modal-inner" style="max-width:800px;">
     <button class="pv-modal-close" id="pv-batch-index-close" aria-label="Close">×</button>
     <h2 style="margin:0 0 6px;font-size:17px;font-weight:700;color:#111827;">
-      <i class="fas fa-vector-square" style="color:#0F3460;margin-right:8px;"></i>Index for AI search
+      <i class="fas fa-vector-square" style="color:#0F3460;margin-right:8px;"></i>Indexar para búsqueda con IA
     </h2>
     <p style="color:#6b7280;font-size:13px;margin-bottom:14px;">
       Genera embeddings vectoriales con Voyage (<code id="pv-bi-model">voyage-3-large</code>) para todos los artículos
@@ -4054,7 +4054,7 @@
       Sube un archivo <code>.bib</code>. Cada entrada se compara con tu biblioteca
       (por DOI, PMID o título). Las que ya tengas podrás seleccionarlas y añadirles
       tags o meterlas en una colección (nueva o existente); las que falten podrás
-      localizarlas una a una, igual que en "Add by DOI / PMID".
+      localizarlas una a una, igual que en «Añadir por DOI / PMID».
     </p>
 
     <div id="pv-bibtex-upload-wrap" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -5081,7 +5081,7 @@
       (PDF, abstract, resumen) van dentro de estos backups de Dropbox — no hace falta
       regenerarlos tras un restore. Backups anteriores a esta fecha no los tenían; si
       restauras uno de esos y la búsqueda IA sale vacía, usa
-      <em>Index for AI search</em> → <em>Reset + reindex completo</em> (~$0.001/artículo)
+      <em>Indexar para búsqueda con IA</em> → <em>Reset + reindex completo</em> (~$0.001/artículo)
       para regenerarlos.
     </div>
 

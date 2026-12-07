@@ -80,7 +80,7 @@
     if (!data.chunks.length) {
       list.innerHTML = `<div style="text-align:center;color:#9ca3af;padding:24px 12px;font-size:13px;">
         Este artículo no tiene chunks. Probablemente no se ha pasado por el indexador todavía
-        (sidebar → <strong>Index for AI search</strong>).
+        (sidebar → <strong>Indexar para búsqueda con IA</strong>).
       </div>`;
       return;
     }
@@ -1113,9 +1113,9 @@
       }
       if (mySeq !== _loadSeq) return;
       document.getElementById('pv-result-count').textContent =
-        r.total + ' result' + (r.total === 1 ? '' : 's');
+        r.total + ' resultado' + (r.total === 1 ? '' : 's');
       document.getElementById('pv-result-page').textContent =
-        'page ' + r.page + ' / ' + Math.max(1, Math.ceil(r.total / r.size));
+        'página ' + r.page + ' / ' + Math.max(1, Math.ceil(r.total / r.size));
 
       if (r.items.length === 0 && r.total > 0 && state.page > 1) {
         // Past the last page (filter narrowed while on a later page):
@@ -1129,7 +1129,7 @@
         if (tbody) tbody.innerHTML = '';
         _listIds = [];
         state.lastTotal = 0;
-        showEmpty('No articles match these filters.');
+        showEmpty('Ningún artículo cumple estos filtros.');
         if (r.did_you_mean) {
           // "¿Quisiste decir…?" — one click re-runs the search corrected.
           const empty = document.getElementById('pv-results-empty');

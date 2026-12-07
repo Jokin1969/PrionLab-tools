@@ -625,7 +625,7 @@
         <div style="font-size:12.5px;color:#9ca3af;font-style:italic;
                     background:#f9fafb;border-radius:8px;padding:10px 12px;">
           Aún no hay vecinos disponibles. Asegúrate de que este artículo y otros
-          de la biblioteca están indexados (Tools → Index for AI search).
+          de la biblioteca están indexados (Herramientas → Indexar para búsqueda con IA).
         </div>`;
       return;
     }
