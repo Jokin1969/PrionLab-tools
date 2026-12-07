@@ -809,7 +809,14 @@ def api_db_size_report():
         return jsonify({"success": False, "error": "No hay base de datos configurada."}), 400
     try:
         rep = size_report.build_report(db.engine)
-        return jsonify({"success": True, "report": rep, "text": size_report.as_text(rep)})
+        txt = size_report.as_text(rep)
+        try:      # the app container's own memory and disk (also billed)
+            from database import host_report
+            rep["host"] = host_report.build()
+            txt += "\n" + host_report.as_text(rep["host"])
+        except Exception as exc:
+            txt += f"\n(No se pudo leer la memoria/disco de la aplicación: {exc})"
+        return jsonify({"success": True, "report": rep, "text": txt})
     except Exception as e:
         logger.exception("db size report failed")
         return jsonify({"success": False, "error": str(e)[:300]}), 500
